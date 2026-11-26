@@ -45,10 +45,10 @@ class CommandInterpreter {
 class Game {
   + move(link : char, dir : Direction) : void
   + useAbility(id : int, args : vector<string>) : void
-  + getCellView(viewer : int, r : int, c : int) : char
-  + getLinkView(viewer : int, link : char) : string
-  + getPlayerView(viewer : int, p : int) : string
-  + getAbilityList(viewer : int) : string
+  + cellView(viewer : int, r : int, c : int) : char
+  + linkView(viewer : int, link : char) : string
+  + playerView(viewer : int, p : int) : string
+  + abilityList(viewer : int) : string
   + download(link : Link&, by : int) : void
   + reveal(link : Link&, to : int) : void
   + triggerFirewall(r : int, c : int) : void
@@ -119,13 +119,12 @@ class Board {
   + swap(r1 : int, c1 : int, r2 : int, c2 : int) : void
   + inBounds(r : int, c : int) : bool
   + isServerPortOf(r : int, c : int, p : int) : bool
-  + setFirewall(r : int, c : int, owner : int) : void
+  + placeFirewall(r : int, c : int, owner : int) : void
 }
 
 class Cell {
   + isEmpty() : bool
   + isServerPortOf(p : int) : bool
-  + hasFirewall() : bool
   + isFirewallOf(p : int) : bool
 }
 
