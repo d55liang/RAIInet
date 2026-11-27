@@ -184,14 +184,15 @@ Subject <|--- Game
 Observer <|--- TextDisplay
 Observer <|--- GraphicalDisplay
 
-' Controller row: CommandInterpreter above Game with InvalidCommand beside it;
+' Controller row: CommandInterpreter above Game with InvalidCommand beside it
+' (CommandInterpreter catches it, hence the dependency);
 ' Direction hangs below CommandInterpreter. Displays sit to the right of Game.
 CommandInterpreter o-right-> "1    " Game
 TextDisplay o-left-> "1" Game
 GraphicalDisplay o-left-> "1" Game
 GraphicalDisplay *---> "  1" Xwindow
 CommandInterpreter ..> Direction
-CommandInterpreter -[hidden]right- InvalidCommand
+CommandInterpreter .right.> InvalidCommand
 
 ' Model below Game: Board/Cell on the left, Player/Link on the right.
 ' Cell sits below-left of Link; the Cell -> Link line enters Link's side so its
@@ -236,6 +237,7 @@ LinkFactory -[hidden]right- AbilityFactory
 ' Removed on purpose: "Ability ..> Game". Its dashed line ran through the
 ' composition diamonds; the relationship is already visible in use(g : Game&, ...).
 ' Direction hangs off CommandInterpreter, which parses "up/down/left/right" into it.
-' InvalidCommand (thrown by Game and the factories, caught by CommandInterpreter)
-' has no arrows on purpose: every routing of them crossed other lines.
+' InvalidCommand is thrown by Game and the factories and caught by CommandInterpreter.
+' Only the catch side (CommandInterpreter ..> InvalidCommand) is drawn: every routing
+' of the throw-side arrows crossed other lines.
 @enduml
