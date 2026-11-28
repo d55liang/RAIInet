@@ -8,3 +8,5 @@ graphicsdemo/demo
 
 # macOS
 .DS_Store
+
+.env
