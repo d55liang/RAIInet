@@ -1,0 +1,10 @@
+# Build output
+*.o
+gcm.cache/
+
+# Executables
+raiinet
+graphicsdemo/demo
+
+# macOS
+.DS_Store
