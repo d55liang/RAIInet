@@ -37,3 +37,4 @@ demo: $(MODULEDIR)
 
 clean:
 	@rm -rf $(TARGET) $(MODULEDIR) 
+	
