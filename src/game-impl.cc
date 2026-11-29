@@ -37,7 +37,15 @@ string Game::linkView(int viewer, char link) const {
 
 
 string Game::playerView(int viewer, int p) const {
-    return "";
+    const Player &Player = players[p - 1];
+    std::ostringstream out;
+
+    out << "Player " << p << ":" << endl;
+    out << "Downloaded: " << player.dataDownloaded() << "D, " << player.virusesDownloaded() << "V" << endl;
+    out << "Abilities: " << player.abilitiesLeft() << endl;
+
+    // TODO: print what user can/cannot see for the links, show the player links
+
 }
 
 
