@@ -42,6 +42,7 @@ export class Link {
         Position getPosition() const;
         bool isDownloaded() const;
         bool isRevealedTo(int p) const;
+        LinkType getType() const;
 
         // Setters:
         void setPosition(Position p);

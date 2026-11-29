@@ -67,3 +67,6 @@ bool Link::isRevealedTo(int p) const {
     return false;
 }
 
+LinkType Link::getType() const {
+    return type;
+}
