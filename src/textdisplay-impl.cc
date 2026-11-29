@@ -5,8 +5,10 @@ import game;
 
 using namespace std;
 
+// Textdisplay ctor to assign game has A relationship to itself
 TextDisplay::TextDisplay(Game &game) : game{game} {}
 
+// notify the screen user abt the game's current state
 void TextDisplay::notify() {
     int viewer = game.currentPlayerId();
 
