@@ -1,0 +1,125 @@
+module commandinterpreter;
+
+import <iostream>;
+import <vector>;
+import <string>;
+import <fstream>;
+import <sstream>;
+import game;
+
+using namespace std;
+
+CommandInterpreter::CommandInterpreter(Game &game) : game{game} {}
+
+void CommandInterpreter::run(istream &in)
+{
+    string line;
+
+    while (!quitRequested && !game.isOver() && getline(in, line))
+    {
+        istringstream input{line};
+        string command;
+
+        // raiinet.pdf says to keep the game from breaking on misspelled commands.
+        if (!(input >> command))
+        {
+            continue;
+        }
+
+        try
+        {
+            if (command == "quit")
+            {
+                quitRequested = true;
+                return;
+            }
+            else if (command == "move")
+            {
+                string link, direction, extra;
+
+                if (!(input >> link >> direction) ||
+                    link.size() != 1 || (input >> extra))
+                {
+                    throw InvalidCommand{"Usage: move <link> <direction>"};
+                }
+
+                if (direction == "up")
+                {
+                    game.move(link[0], Direction::Up);
+                }
+                else if (direction == "down")
+                {
+                    game.move(link[0], Direction::Down);
+                }
+                else if (direction == "left")
+                {
+                    game.move(link[0], Direction::Left);
+                }
+                else if (direction == "right")
+                {
+                    game.move(link[0], Direction::Right);
+                }
+                else
+                {
+                    cerr << "Invalid direction: " << direction << '\n';
+                }
+            }
+            else if (command == "ability")
+            {
+                int id;
+                if (!(input >> id) || id < 1 || id > 5)
+                {
+                    cerr << "Usage: ability <1-5> [arguments]\n";
+                    continue;
+                }
+                vector<string> args;
+                string arg;
+                while (input >> arg)
+                {
+                    args.push_back(arg);
+                }
+                game.useAbility(id, args);
+            }
+            else if (command == "abilities")
+            {
+                cout << game.abilityList(game.currentPlayerId()) << '\n';
+            }
+            else if (command == "board")
+            {
+                game.refresh();
+            }
+            else if (command == "sequence")
+            {
+                if (readingSequence)
+                {
+                    throw InvalidCommand{"A sequence file cannot start another sequence"};
+                }
+
+                string filename, extra;
+                if (!(input >> filename) || (input >> extra))
+                {
+                    throw InvalidCommand{"Usage: sequence <filename>"};
+                }
+
+                ifstream file{filename};
+                if (!file)
+                {
+                    cerr << "Could not open sequence file: " << filename << '\n';
+                    continue;
+                }
+
+                readingSequence = true;
+                run(file);
+                readingSequence = false;
+            }
+            else
+            {
+                throw InvalidCommand{"Unknown command"};
+            }
+        }
+        catch (const InvalidCommand &error)
+        {
+            cerr << error.what() << endl;
+        } // catch errors
+    } // end of while loop
+} // end of commandinterpreter
