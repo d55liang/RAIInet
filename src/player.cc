@@ -4,7 +4,7 @@ import <vector>;
 import <string>;
 import <memory>;
 import link;
-import abilities
+import abilities;
 
 export class Player {
         int id;
@@ -26,7 +26,7 @@ export class Player {
         // downloads the link l and updates the player's stats accordingly
         void downloadLink(Link &l);
         // uses the ability card at index abilityIndex and updates the player's stats accordingly
-        void useAbility(int abilityIndex, string targetArgs, Board &board);
+        void useAbility(int abilityIndex, string targetArgs, Player &opponent, Board &board);
         // checks whether or not the player has won the game
         bool hasWon() const;
         // checks whether or not the player has lost the game
@@ -39,7 +39,7 @@ export class Player {
         bool getExtensionActive() const;
         int getId() const;
         Ability &getAbility(int id) const;
-        Link &getLink(char id) const;
+        Link *getLink(char id) const;
 
         // Setters:
         void setExtensionActive(bool active);      
