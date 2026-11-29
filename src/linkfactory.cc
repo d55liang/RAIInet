@@ -6,8 +6,9 @@ import <vector>;
 import link;
 
 export class LinkFactory {
+        static const int PLAYER1 = 1;
         static int getStartingYPos(int owner);
-        static int getNextYPos(int owner, int currentYPos);
+        static int getNextYPos(int owner, int currentXPos, int currentYPos);
         static std::vector<unique_ptr<Link>> createLinks(std::istream& source, int owner);
         static string createRandomLinkString();
     public:

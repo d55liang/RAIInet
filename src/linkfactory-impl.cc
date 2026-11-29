@@ -11,15 +11,16 @@ import link;
 using namespace std;
 
 int LinkFactory::getStartingYPos(int owner) {
-    return (owner == 1) ? 0 : 7;
+    return (owner == PLAYER1) ? 0 : 7;
 }
 
-int LinkFactory::getNextYPos(int currentXPos, int currentYPos) {
-    if (currentXPos == 2) {
-        return currentYPos + 1;
-    } else if (currentXPos == 4) {
-        return currentYPos - 1;
-    } else {
+int LinkFactory::getNextYPos(int owner, int currentXPos, int currentYPos) {
+    int offset = (owner == PLAYER1) ? 1 : -1; 
+    if (currentXPos == 2) { 
+        return currentYPos + offset;
+    } else if (currentXPos == 4) { 
+        return currentYPos - offset;
+    } else { 
         return currentYPos;
     }
 }
