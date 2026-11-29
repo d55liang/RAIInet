@@ -28,7 +28,7 @@ int LinkFactory::getNextYPos(int owner, int currentXPos, int currentYPos) {
 
 vector<unique_ptr<Link>> LinkFactory::createLinks(istream& source, int owner) {
     vector<unique_ptr<Link>> links;
-    char id = a; // char ids for links start at a, increase for each link created
+    char id = (owner == 1) ? 'a' : 'A'; // char ids for links start at a/A, increase for each link created
     string link;
     int strength;
     Position pos;
