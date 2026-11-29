@@ -16,6 +16,22 @@ import graphicaldisplay;
 
 using namespace std;
 
+auto makeLinks(const string &filename, int playerID) {
+    if (filename.empty()) {
+        return LinkFactory::createRandomLinks(playerID);
+    }
+    ifstream file{filename};
+    // if (!file) {
+    //     throw runtime_error{"Could not open placement file: " + filename};
+    // }
+    ostringstream contents;
+    string link;
+    while (file >> link) {
+        contents << link << ' ';
+    }
+    return LinkFactory::createLinks(contents.str(), playerID);
+}
+
 // setup the game and start it
 int main(int argc, char* argv[]) {
 
@@ -54,7 +70,7 @@ int main(int argc, char* argv[]) {
     }
 
     auto player1Links = makeLinks(link1File, 1);
-    auto player2Links = makeLinks(link1File, 2);
+    auto player2Links = makeLinks(link2File, 2);
     auto player1Cards = AbilityFactory::createCards(ability1);
     auto player2Cards = AbilityFactory::createCards(ability2);
     
