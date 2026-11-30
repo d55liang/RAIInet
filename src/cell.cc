@@ -11,7 +11,7 @@ export class Cell {
       int serverPortOwner = 0;
       int firewallOwner = 0;
     public:
-      // Returns true if no link is on the cell
+      // Returns true if no link, server port, or firewall is on the cell
       bool isEmpty() const;
       // Returns true if cell is a server port of player p
       bool isServerPortOf(int p) const;

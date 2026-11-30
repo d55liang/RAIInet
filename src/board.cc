@@ -33,4 +33,6 @@ export class Board {
       bool isFirewallOf(int r, int c, int p) const;
       // Places a firewall belonging to owner at (r, c)
       void placeFirewall(int r, int c, int owner);
+      // Returns true if cell at (r, c) is empty
+      bool isEmpty(int r, int c) const;
 };
