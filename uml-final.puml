@@ -120,6 +120,7 @@ class Board {
   + inBounds(r : int, c : int) : bool
   + isServerPortOf(r : int, c : int, p : int) : bool
   + isFirewallOf(r : int, c : int, p : int) : bool
+  + isEmpty(r : int, c : int) : bool
   + placeFirewall(r : int, c : int, owner : int) : void
 }
 

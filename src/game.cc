@@ -1,26 +1,30 @@
 // Game: model and subject. Owns the board and players.
 //   Applies the rules and notifies observers to redraw after change.
 //
-// In the case of 2 players, players are numbered 0 and 1.
-// Rows and columns run from 0 to 7, with player 0 at row 0.
+// In the case of 2 players, players are numbered 1 and 2.
+// Rows and columns run from 0 to 7, with player 1 at row 0.
 export module game;
 import <string>;
 import <vector>;
 import <memory>;
 import player;
+import board;
 import direction;
+import position;
 import link;
 import subject;
 
 
 export class Game : public Subject {
-    // private fields and methods
+     Board board;
+     std::vector<std::unique_ptr<Player>> players;
+     int currentPlayer = 1;
     public:
       // ---------- Constructor ----------
-      Game(std::vector<std::unique_ptr<Player>> players);
+      Game(std::vector<std::unique_ptr<Player>> ps);
 
       // ---------- Commands ----------
-      // Moves the current player's link one cell in dir
+      // Moves the current player's link in dir
       void move(char link, Direction dir);
       // Current player uses ability card id with the given arguments
       void useAbility(int id, const std::vector<std::string> &args);
@@ -48,8 +52,26 @@ export class Game : public Subject {
       // ---------- Game State ----------
       // Returns true if a player has won the game
       bool isOver() const ;
-      // Returns the winner; only valid if isOver() == true
+      // Returns the winner, and -1 if nobody has won
       int winner() const;
       // Notifies observers to redraw
       void refresh();
+
+      // ----- Accessors and Mutators -----
+      // Returns the current player's id
+      int currentPlayerId() const;
+    private:
+      // ----- Private Helper Methods -----
+      // Returns reference to player p
+      Player &getPlayer(int p) const;
+      // Returns reference to link id
+      Link &getLink(char id) const;
+      // Places player p's links on their starting cells
+      void placeLinks(int p);
+      // Returns the id of p's opponent
+      int opponentOf(int p) const;
+      // Attack at from battles defender at to
+      void battle(Link &attacker, Link &defender, Position from, Position to);
+      // Ends the turn and redraws
+      void endTurn();
 };

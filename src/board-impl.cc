@@ -7,6 +7,7 @@ import position;
 
 using namespace std;
 
+
 const int PLAYER_1 = 1;
 const int PLAYER_2 = 2;
 
@@ -67,3 +68,6 @@ bool Board::isFirewallOf(int r, int c, int p) const {
 void Board::placeFirewall(int r, int c, int owner) {
     cells[r][c].setFirewall(owner);
 }
+
+
+bool Board::isEmpty(int r, int c) const { return cells[r][c].isEmpty(); }

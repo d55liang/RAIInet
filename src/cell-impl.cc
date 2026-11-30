@@ -2,7 +2,13 @@ module cell;
 import link;
 
 
-bool Cell::isEmpty() const { return link == nullptr; }
+bool Cell::isEmpty() const { 
+    return (
+        link == nullptr &&
+        serverPortOwner == 0 &&
+        firewallOwner == 0
+    );
+}
 
 
 bool Cell::isServerPortOf(int p) const { return serverPortOwner == p; }
