@@ -20,16 +20,9 @@ auto makeLinks(const string &filename, int playerID) {
     if (filename.empty()) {
         return LinkFactory::createRandomLinks(playerID);
     }
-    ifstream file{filename};
-    // if (!file) {
-    //     throw runtime_error{"Could not open placement file: " + filename};
-    // }
-    ostringstream contents;
-    string link;
-    while (file >> link) {
-        contents << link << ' ';
-    }
-    return LinkFactory::createLinks(contents.str(), playerID);
+    // if default randomizer aint needed, use the normalcreatelinks
+    return LinkFactory::createLinks(filename, playerID);
+
 }
 
 // setup the game and start it
@@ -74,7 +67,23 @@ int main(int argc, char* argv[]) {
     auto player1Cards = AbilityFactory::createCards(ability1);
     auto player2Cards = AbilityFactory::createCards(ability2);
     
-    // TODO: once Game ctor has been made, pass these 4 values to em below:
+    vector<unique_ptr<Player>> players;
+    players.push_back(make_unique<Player>(1, std::move(player1Cards), std::move(player1Links)));
+    players.push_back(make_unique<Player>(2, std::move(player2Cards), std::move(player2Links)));
+    
+    Game game{std::move(players)};
 
-    // TODO: after TODO 1, attach game displays and run command interpreter
+    TextDisplay textDisplay(game);
+    game.attach(&textDisplay);
+    game.refresh();
+
+    CommandInterpreter commands{game};
+    commands.run(cin);
+
+    if (game.isOver()) {
+        cout << "Player " << game.winner() << " wins!" << endl;
+    }
+
+    game.detach(&textDisplay);
+
 }   

@@ -26,6 +26,7 @@ int LinkFactory::getNextYPos(int owner, int currentXPos, int currentYPos) {
     }
 }
 
+// overload one for taking an inout stream
 vector<unique_ptr<Link>> LinkFactory::createLinks(istream& source, int owner) {
     vector<unique_ptr<Link>> links;
     char id = (owner == 1) ? 'a' : 'A'; // char ids for links start at a/A, increase for each link created
@@ -64,6 +65,7 @@ string LinkFactory::createRandomLinkString() {
     return linkString;
 }
 
+// overload one for taking a filename
 vector<unique_ptr<Link>> LinkFactory::createLinks(string s, int owner) {
     ifstream file(s);
     return createLinks(file, owner); // call createLinks with the file stream as the input stream
