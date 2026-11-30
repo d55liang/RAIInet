@@ -6,10 +6,18 @@ import <vector>;
 
 using namespace std;
 
-Ability::Ability(char id) : id(id), used(false) {}
+Ability::Ability(string name) : name(name), used(false) {}
 
-char Ability::getId() const {
-    return id;
+void Ability::use(Game &game, const vector<string> &args) {
+    if (used) {
+        throw runtime_error("Ability has already been used.");
+    }
+    apply(game, args);
+    used = true;
+}
+
+string Ability::getName() const {
+    return name;
 }
 
 bool Ability::getUsed() const {

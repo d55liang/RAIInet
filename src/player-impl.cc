@@ -50,12 +50,11 @@ int Player::getId() const {
     return id;
 }
 
-Ability &Player::getAbility(char id) const {
-    for (auto &ability : abilities) {
-        if (ability->getId() == id) {
-            return *ability;
-        }
+Ability &Player::getAbility(int index) const {
+    if (index < 0 || index >= abilities.size()) {
+        throw out_of_range("Ability index out of range");
     }
+    return *abilities[index];
 }
 
 Link *Player::getLink(char id) const {
@@ -71,7 +70,3 @@ void Player::setExtensionActive(bool active) {
     extensionActive = active;
 }
 
-void Player::setAbilityUsed(char abilityId) {
-    getAbility(abilityId).setUsed();
-    abilitiesLeft--;
-}
