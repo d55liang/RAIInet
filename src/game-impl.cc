@@ -34,7 +34,7 @@ void Game::move(char link, Direction dir) {
     if (link < start || link > start + 7) {
         throw InvalidCommand{"Not your link"};
     }
-    Link &l = getPlayer(currentPlayer).getLink(link);
+    Link &l = getLink(link);
 
     // Check if link is on the board
     const Position from = board.find(&l);
@@ -171,7 +171,7 @@ Player &Game::getPlayer(int p) const { return *players[p - 1]; }
 
 Link &Game::getLink(char id) const {
     const int owner = id < 'a' ? PLAYER_2 : PLAYER_1;
-    return getPlayer(owner).getLink(id);
+    return *(getPlayer(owner).getLink(id));
 }
 
 
@@ -182,7 +182,7 @@ void Game::placeLinks(int p) {
     for (int c = 0; c < 8; c++) {
         int r = homeRow;
         if (board.isServerPortOf(r, c, p)) r += forward;
-        board.place(&(getPlayer(p).getLink(start + c)), r, c);
+        board.place(&getLink(start + c), r, c);
     }
 }
 
