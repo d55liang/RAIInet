@@ -19,6 +19,8 @@ export class Game : public Subject {
      Board board;
      std::vector<std::unique_ptr<Player>> players;
      int currentPlayer = 1;
+     int movesLeft = 1;
+     bool abilityUsed = false;
     public:
       // ---------- Constructor ----------
       Game(std::vector<std::unique_ptr<Player>> ps);
@@ -44,10 +46,14 @@ export class Game : public Subject {
       void download(Link &link, int by);
       // Reveal link to player to
       void reveal(Link &link, int to);
-      // Applies the firewall at (r, c) to the link that is on it
-      void triggerFirewall(int r, int c);
+      // Applies the firewall at (r, c) to link; no effect if no firewall
+      void triggerFirewall(Link &link, int r, int c);
       // Lets the current player make an extra move in this turn
       void grantExtraMove();
+      // Places a firewall belonging to the current player at (r,c)
+      void placeFirewall(int r, int c);
+      // Swaps l1 and l2's positions on the board
+      void swap(Link &l1, Link &l2);
 
       // ---------- Game State ----------
       // Returns true if a player has won the game
@@ -60,18 +66,19 @@ export class Game : public Subject {
       // ----- Accessors and Mutators -----
       // Returns the current player's id
       int currentPlayerId() const;
+      // Returns reference to link id and throws if not found
+      Link &getLink(char id) const;
+
     private:
       // ----- Private Helper Methods -----
       // Returns reference to player p
       Player &getPlayer(int p) const;
-      // Returns reference to link id
-      Link &getLink(char id) const;
       // Places player p's links on their starting cells
       void placeLinks(int p);
       // Returns the id of p's opponent
       int opponentOf(int p) const;
       // Attack at from battles defender at to
       void battle(Link &attacker, Link &defender, Position from, Position to);
-      // Ends the turn and redraws
+      // Uses a move and ends a turn if no move is left; then redraws
       void endTurn();
 };
