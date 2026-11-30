@@ -92,12 +92,29 @@ char Game::cellView(int viewer, int r, int c) const {
 
 
 string Game::linkView(int viewer, char link) const {
-    return "";
+    Link &l = getLink(link);
+    if (!(l.isRevealedTo(viewer))) return "?";
+    const string type = l.getType() == Link::LinkType::Data ? "D" : "V";
+    return type + to_string(l.getStrength());
 }
 
 
 string Game::playerView(int viewer, int p) const {
-    return "";
+    const Player &player = getPlayer(p);
+    string res = "Player " + to_string(p) + ":\n";
+    res += "Downloaded: " + to_string(player.getDataDownloaded()) + "D, "
+            + to_string(player.getVirusesDownloaded()) + "V\n";
+    res += "Abilities: " + to_string(player.getAbilitiesLeft());
+
+    const char start = p == PLAYER_1 ? 'a' : 'A';
+    for (int i = 0; i < 8; i++) {
+        const char linkId = start + i;
+        if (i % 4 == 0) res += "\n";
+        else res += " ";
+        res += linkId;
+        res += ": " + linkView(viewer, linkId);
+    }
+    return res;
 }
 
 
@@ -150,6 +167,12 @@ int Game::currentPlayerId() const { return currentPlayer; }
 
 // ----- Private Helper Methods ----- 
 Player &Game::getPlayer(int p) const { return *players[p - 1]; }
+
+
+Link &Game::getLink(char id) const {
+    const int owner = id < 'a' ? PLAYER_2 : PLAYER_1;
+    return getPlayer(owner).getLink(id);
+}
 
 
 void Game::placeLinks(int p) {

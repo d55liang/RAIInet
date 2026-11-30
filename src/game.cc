@@ -64,6 +64,8 @@ export class Game : public Subject {
       // ----- Private Helper Methods -----
       // Returns reference to player p
       Player &getPlayer(int p) const;
+      // Returns reference to link id
+      Link &getLink(char id) const;
       // Places player p's links on their starting cells
       void placeLinks(int p);
       // Returns the id of p's opponent
