@@ -8,6 +8,14 @@ using namespace std;
 
 Ability::Ability(string name) : name(name), used(false) {}
 
+void Ability::use(Game &game, const vector<string> &args) {
+    if (used) {
+        throw runtime_error("Ability has already been used.");
+    }
+    apply(game, args);
+    used = true;
+}
+
 string Ability::getName() const {
     return name;
 }

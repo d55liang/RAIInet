@@ -6,14 +6,14 @@ import ability;
 export class LinkBoost : public Ability {
     public:
         LinkBoost(string name);
-        void use(Game &game, const std::vector<std::string> &args) override;
+        void apply(Game &game, const std::vector<std::string> &args) override;
 };
 
 // Turns given link from a Data into a Virus and vice versa
 export class Polarize : public Ability {
     public:
         Polarize(string name);
-        void use(Game &game, const std::vector<std::string> &args) override;
+        void apply(Game &game, const std::vector<std::string> &args) override;
 };
 
 // Turns the given cell on the board into a Firewall
@@ -21,40 +21,40 @@ export class Polarize : public Ability {
 export class FireWall : public Ability {
     public:
         FireWall(string name);
-        void use(Game &game, const std::vector<std::string> &args) override;
+        void apply(Game &game, const std::vector<std::string> &args) override;
 };
 
 // Upgrades the given link to the next strength level
 export class Upgrade : public Ability {
     public:
         Upgrade(string name);
-        void use(Game &game, const std::vector<std::string> &args) override;
+        void apply(Game &game, const std::vector<std::string> &args) override;
 };
 
 // Downloads a link to the current player, removing it from the board
 export class Download : public Ability {
     public:
         Download(string name);
-        void use(Game &game, const std::vector<std::string> &args) override;
+        void apply(Game &game, const std::vector<std::string> &args) override;
 };
 
 // Reveals the type of the given link
 export class Scan : public Ability {
     public:
         Scan(string name);
-        void use(Game &game, const  std::vector<std::string> &args) override;
+        void apply(Game &game, const  std::vector<std::string> &args) override;
 };
 
 // Lets the current player move twice in a turn
 export class Extension : public Ability {
     public:
         Extension(string name);
-        void use(Game &game, const std::vector<std::string> &args) override;
+        void apply(Game &game, const std::vector<std::string> &args) override;
 };
 
 // Swaps the current player's link with an adjacent opponent's link on the board
 export class Exchange : public Ability {
     public:
         Exchange(string name);
-        void use(Game &game, const std::vector<std::string> &args) override;
+        void apply(Game &game, const std::vector<std::string> &args) override;
 };
