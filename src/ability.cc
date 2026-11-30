@@ -19,4 +19,5 @@ export class Ability {
         // Getters:
         char getId() const;
         bool getUsed() const;
+        void setUsed();
 };
