@@ -36,7 +36,7 @@ export class Player {
         int getAbilitiesLeft() const;
         bool getExtensionActive() const;
         int getId() const;
-        Ability &getAbility(char id) const;
+        Ability &getAbility(int index) const;
         Link *getLink(char id) const;
 
         // Setters:

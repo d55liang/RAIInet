@@ -8,7 +8,7 @@ import board;
 
 using namespace std;
 
-LinkBoost::LinkBoost() : Ability('L') {}
+LinkBoost::LinkBoost() : Ability('Link Boost') {} ///
 
 void LinkBoost::use(Game &game, const vector<string> &args) {
     Link &link = game.getLink(args[0]);
@@ -17,7 +17,7 @@ void LinkBoost::use(Game &game, const vector<string> &args) {
     link.boost();
 }
 
-Polarize::Polarize() : Ability('P') {}
+Polarize::Polarize() : Ability('Polarize') {}
 
 void Polarize::use(Game &game, const vector<string> &args) {
     Link &link = game.getLink(args[0]);
@@ -26,7 +26,7 @@ void Polarize::use(Game &game, const vector<string> &args) {
     link.polarize();
 }
 
-FireWall::FireWall() : Ability('F') {}
+FireWall::FireWall() : Ability('Firewall') {}
 
 void FireWall::use(Game &game, const vector<string> &args) {
     int r = (int) args[0] - '0'; // first argument is the row, second is the column
@@ -34,7 +34,7 @@ void FireWall::use(Game &game, const vector<string> &args) {
     game.triggerFirewall(r, c);
 }
 
-Upgrade::Upgrade() : Ability('U') {}
+Upgrade::Upgrade() : Ability('Upgrade') {}
 
 void Upgrade::use(Game &game, const vector<string> &args) {
     Link &link = game.getLink(args[0]);
@@ -43,13 +43,13 @@ void Upgrade::use(Game &game, const vector<string> &args) {
     link.upgrade();
 }
 
-Download::Download() : Ability('D') {}
+Download::Download() : Ability('Download') {}
 
 void Download::use(Game &game, const vector<string> &args) {
     game.download(game.getLink(args[0]), game.currentPlayerId());
 }
 
-Scan::Scan() : Ability('S') {}
+Scan::Scan() : Ability('Scan') {}
 
 void Scan::use(Game &game, const vector<string> &args) {
     Link &link = game.getLink(args[0]);
@@ -58,13 +58,13 @@ void Scan::use(Game &game, const vector<string> &args) {
     link.revealTo(link, game.currentPlayerId());
 }
 
-Extension::Extension() : Ability('E') {}
+Extension::Extension() : Ability('Extension') {}
 
 void Extension::use(Game &game, const vector<string> &args) {
     game.grantExtraMove();
 }
 
-Exchange::Exchange() : Ability('X') {}
+Exchange::Exchange() : Ability('Exchange') {}
 
 void Exchange::use(Game &game, const vector<string> &args) {
     /* Player &player = game.getCurrentPlayer();
