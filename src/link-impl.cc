@@ -3,12 +3,14 @@ module link;
 import <vector>;
 import position;
 
+// Constructor:
 Link::Link(char id, int strength, int owner, Position position, LinkType type) 
     : id(id), strength(strength), owner(owner), position(position), type(type) {
-        playersRevealedTo = vector<int>();
-        playersRevealedTo.emplace_back(owner);
+        playersRevealedTo = vector<int>(); // initialize empty vector of players that know what this link is
+        playersRevealedTo.emplace_back(owner); // the owner of the link always knows what it is
     }
 
+// switches the link's type from Data to Virus or vice versa
 void Link::polarize() {
     bool isData = (type == LinkType::Data);
     type = isData ? LinkType::Virus : LinkType::Data;
@@ -23,7 +25,7 @@ void Link::upgrade() {
 }
 
 void Link::revealTo(int p) {
-    if (!isRevealedTo(p)) {
+    if (!isRevealedTo(p)) { // if the link is not already revealed to player p, add p to the list of players that know what this link is
         playersRevealedTo.emplace_back(p);
     }
 }
@@ -55,6 +57,7 @@ bool Link::isDownloaded() const {
     return downloaded;
 }
 
+// checks through all players that know what this link is and returns true if player p is in that list, false otherwise
 bool Link::isRevealedTo(int p) const {
     for (int player : playersRevealedTo) {
         if (player == p) {
@@ -64,3 +67,6 @@ bool Link::isRevealedTo(int p) const {
     return false;
 }
 
+LinkType Link::getType() const {
+    return type;
+}
