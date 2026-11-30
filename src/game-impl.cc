@@ -4,7 +4,9 @@ import <vector>;
 import <memory>;
 import <stdexcept>;
 import <utility>;
+import <cstdlib>;
 import player;
+import ability;
 import board;
 import direction;
 import position;
@@ -61,22 +63,33 @@ void Game::move(char link, Direction dir) {
     // Moving into the opponents server ports
     } else if (board.isServerPortOf(to.r, to.c, opponent)) {
         download(l, opponent);
-    // Moving into a link
-    } else if (Link *other = board.linkAt(to.r, to.c)) {
-        if (other->getOwner() == currentPlayer) {
+    // Moving into a link, firewall, or empty cell
+    } else {
+        Link *other = board.linkAt(to.r, to.c);
+        if (other && other->getOwner() == currentPlayer) {
             throw InvalidCommand{"Cannot move onto your own link"};
         }
-        battle(l, *other, from, to);
-    // Moving onto empty cells
-    } else {
-        board.remove(from.r, from.c);
-        board.place(&l, to.r, to.c);
+        // Apply the firewall before a potential battle
+        triggerFirewall(l, to.r, to.c);
+        if (!isOver() && !l.isDownloaded()) {
+            if (other) {
+                battle(l, *other, from, to);
+            } else {
+                board.remove(from.r, from.c);
+                board.place(&l, to.r, to.c);
+            }
+        }
     }
     endTurn();
 }
 
 
 void Game::useAbility(int id, const vector<string> &args) {
+    if (abilityUsed) throw InvalidCommand{"Already used ability this turn"};
+    Player &cur = getPlayer(currentPlayer);
+    cur.getAbility(id).use(*this, args);
+    abilityUsed = true;
+    refresh();
 }
 
 
@@ -119,7 +132,16 @@ string Game::playerView(int viewer, int p) const {
 
 
 string Game::abilityList(int viewer) const {
-    return "";
+    const Player &player = getPlayer(viewer);
+    string res = "";
+    for (int id = 1; id <= 5; id++) {
+        Ability &ability = player.getAbility(id);
+        if (id >= 2) res += '\n';
+        res += to_string(id) + ": ";
+        res += ability.getName();
+        res += ability.getUsed() ? " (used)" : " (available)";
+    }
+    return res;
 }
 
 
@@ -134,11 +156,36 @@ void Game::download(Link &link, int by) {
 void Game::reveal(Link &link, int to) { link.revealTo(to); }
 
 
-void Game::triggerFirewall(int r, int c) {
+void Game::triggerFirewall(Link &link, int r, int c) {
+    const int owner = link.getOwner();
+    if (!board.isFirewallOf(r, c, opponentOf(owner))) return;
+    for (int p = PLAYER_1; p <= PLAYER_2; p++) reveal(link, p);
+    if (link.getType() == Link::LinkType::Virus) download(link, owner);
 }
 
 
-void Game::grantExtraMove() {
+void Game::grantExtraMove() { movesLeft++; }
+
+
+void Game::placeFirewall(int r, int c) {
+    if (!board.inBounds(r, c) || !board.isEmpty(r, c)) {
+        throw InvalidCommand{"Firewall must be placed on an empty cell"};
+    }
+    board.placeFirewall(r, c, currentPlayer);
+}
+
+
+void Game::swap(Link &l1, Link &l2) {
+    Position p1 = board.find(&l1);
+    Position p2 = board.find(&l2);
+    if (p1.r == -1 || p2.r == -1) {
+        throw InvalidCommand{"Link not found"};
+    }
+
+    const int dr = p1.r - p2.r;
+    const int dc = p1.c - p2.c;
+    if (abs(dr) + abs(dc) != 1) throw InvalidCommand{"Links must be adjacent"};
+    board.swap(p1.r, p1.c, p2.r, p2.c);
 }
 
 
@@ -165,14 +212,16 @@ void Game::refresh() {
 int Game::currentPlayerId() const { return currentPlayer; }
 
 
-// ----- Private Helper Methods ----- 
-Player &Game::getPlayer(int p) const { return *players[p - 1]; }
-
-
 Link &Game::getLink(char id) const {
     const int owner = id < 'a' ? PLAYER_2 : PLAYER_1;
-    return *(getPlayer(owner).getLink(id));
+    Link *link = getPlayer(owner).getLink(id);
+    if (!link) throw InvalidCommand{"Link does not exist"};
+    return *link;
 }
+
+
+// ----- Private Helper Methods ----- 
+Player &Game::getPlayer(int p) const { return *players[p - 1]; }
 
 
 void Game::placeLinks(int p) {
@@ -204,6 +253,11 @@ void Game::battle(Link &attacker, Link &defender, Position from, Position to) {
 
 
 void Game::endTurn() {
-    currentPlayer = opponentOf(currentPlayer);
+    movesLeft--;
+    if (movesLeft == 0) {
+        currentPlayer = opponentOf(currentPlayer);
+        movesLeft = 1;
+        abilityUsed = false;
+    }
     refresh();
 }
