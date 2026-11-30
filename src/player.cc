@@ -40,6 +40,5 @@ export class Player {
         Link *getLink(char id) const;
 
         // Setters:
-        void setExtensionActive(bool active); 
-        void setAbilityUsed(int abilityId);     
+        void setExtensionActive(bool active);  
 }

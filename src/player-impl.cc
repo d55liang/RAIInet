@@ -70,7 +70,3 @@ void Player::setExtensionActive(bool active) {
     extensionActive = active;
 }
 
-void Player::setAbilityUsed(char abilityId) {
-    getAbility(abilityId).setUsed();
-    abilitiesLeft--;
-}
