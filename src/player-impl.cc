@@ -22,15 +22,6 @@ void Player::downloadLink(Link &l) {
     l.setDownloaded();
 }
 
-void Player::useAbility(int abilityIndex, string targetArgs, Player &opponent, Board &board) {
-    Ability &ability = *abilities[abilityIndex];
-    if (ability.isUsed()) return;
-    if (ability.use(*this, opponent, board, targetArgs)) { // if the ability was successfully used
-        ability.setUsed(true);
-        abilitiesLeft--;
-    }
-}
-
 bool Player::hasWon() const {
     return dataDownloaded >= 4;
 }
@@ -59,8 +50,12 @@ int Player::getId() const {
     return id;
 }
 
-Ability &Player::getAbility(int id) const {
-    return *abilities[id];
+Ability &Player::getAbility(char id) const {
+    for (auto &ability : abilities) {
+        if (ability->getId() == id) {
+            return *ability;
+        }
+    }
 }
 
 Link *Player::getLink(char id) const {
@@ -74,4 +69,9 @@ Link *Player::getLink(char id) const {
 
 void Player::setExtensionActive(bool active) {
     extensionActive = active;
+}
+
+void Player::setAbilityUsed(char abilityId) {
+    getAbility(abilityId).setUsed();
+    abilitiesLeft--;
 }

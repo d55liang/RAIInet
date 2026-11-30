@@ -15,3 +15,7 @@ char Ability::getId() const {
 bool Ability::getUsed() const {
     return used;
 }
+
+void Ability::setUsed() {
+    used = true;
+}

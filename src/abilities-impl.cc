@@ -10,79 +10,66 @@ using namespace std;
 
 LinkBoost::LinkBoost() : Ability('L') {}
 
-bool LinkBoost::use(Player &player, Player &opponent, Board &board, string args) {
-    Link *link = player.getLink(args);
-     // if the link is not owned by the player or already downloaded, return false
-    if (link == nullptr || link->isDownloaded()) return false;
-    link->boost();
-    return true;
+void LinkBoost::use(Game &game, const vector<string> &args) {
+    Link &link = game.getLink(args[0]);
+     // if the link is already downloaded, return 
+    if (link.isDownloaded()) return;
+    link.boost();
 }
 
 Polarize::Polarize() : Ability('P') {}
 
-bool Polarize::use(Player &player, Player &opponent, Board &board, string args) {
-    Link *linkP1 = player.getLink(args);
-    Link *linkP2 = opponent.getLink(args);
-    // if the link is not owned by either player or already downloaded, return false
-    if ((linkP1 == nullptr && linkP2 == nullptr) || linkP1->isDownloaded() || linkP2->isDownloaded()) return false;
-    // polarize the link
-    if (linkP1 != nullptr) linkP1->polarize();
-    else linkP2->polarize();
-    return true;
+void Polarize::use(Game &game, const vector<string> &args) {
+    Link &link = game.getLink(args[0]);
+    // if the link is already downloaded, return
+    if (link.isDownloaded()) return;
+    link.polarize();
 }
 
 FireWall::FireWall() : Ability('F') {}
 
-bool FireWall::use(Player &player, Player &opponent, Board &board, string args) {
-    int r, c;
-    istringstream iss(args);
-    iss >> r >> c;
-    // if out of bounds or not an empty cell, return false
-    if (!inBounds(r, c) || board.linkAt(r, c) != nullptr || !board.isEmpty(r, c)) return false;
-    board.placeFirewall(r, c, player.getId());
-    return true;
+void FireWall::use(Game &game, const vector<string> &args) {
+    int r = (int) args[0] - '0'; // first argument is the row, second is the column
+    int c = (int) args[1] - '0';
+    game.triggerFirewall(r, c);
 }
 
 Upgrade::Upgrade() : Ability('U') {}
 
-bool Upgrade::use(Player &player, Player &opponent, Board &board, string args) {
-    Link *link = player.getLink(args);
-     // if the link is not owned by the player or already downloaded, return false
-    if (link == nullptr || link->isDownloaded()) return false;
-    link->upgrade();
-    return true;
+void Upgrade::use(Game &game, const vector<string> &args) {
+    Link &link = game.getLink(args[0]);
+     // if the link is already downloaded, return
+    if (link.isDownloaded()) return;
+    link.upgrade();
 }
 
 Download::Download() : Ability('D') {}
 
-bool Download::use(Player &player, Player &opponent, Board &board, string args) {
-    Link *link = opponent.getLink(args);
-    // if the link is owned by the player or already downloaded, return false
-    if (link == nullptr || link->isDownloaded()) return false;
-    player.downloadLink(*link);
-    return true;
+void Download::use(Game &game, const vector<string> &args) {
+    game.download(game.getLink(args[0]), game.currentPlayerId());
 }
 
 Scan::Scan() : Ability('S') {}
 
-bool Scan::use(Player &player, Player &opponent, Board &board, string args) {
-    Link *link = opponent.getLink(args);
-    // if the link is not owned by the opponent or already downloaded, return false
-    if (link == nullptr || link->isDownloaded()) return false;
-    link->revealTo(player.getId());
-    return true;
+void Scan::use(Game &game, const vector<string> &args) {
+    Link &link = game.getLink(args[0]);
+    // if the link is already downloaded, return false
+    if (link.isDownloaded()) return;
+    link.revealTo(link, game.currentPlayerId());
 }
 
 Extension::Extension() : Ability('E') {}
 
-bool Extension::use(Player &player, Player &opponent, Board &board, string args) {
-    player.setExtensionActive(true);
-    return true;
+void Extension::use(Game &game, const vector<string> &args) {
+    game.grantExtraMove();
 }
 
 Exchange::Exchange() : Ability('X') {}
 
-bool Exchange::use(Player &player, Player &opponent, Board &board, string args) {
+void Exchange::use(Game &game, const vector<string> &args) {
+    /* Player &player = game.getCurrentPlayer();
+    Player &opponent = game.getOpponent();
+    Board &board = game.getBoard();
     Link &link = *player.getLink(args);
     if (link == nullptr || link.isDownloaded()) return false; // if the link is not owned by the player or already downloaded, return false
     int r = link.getPosition().x;
@@ -99,5 +86,5 @@ bool Exchange::use(Player &player, Player &opponent, Board &board, string args) 
             }
             return true;
         }
-    }
+    } */
 }
