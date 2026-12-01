@@ -6,18 +6,20 @@ import <vector>;
 import player;
 
 export class Ability {
-        char id; // capital letter representing the ability
+        string name; // full name of the ability (ex. Firewall, LinkBoost, etc.)
         bool used;
     public:
         // Constructor:
-        Ability(char id);
+        Ability(string name);
+        // function checking if ability can be uses or not (if already used, cannot be used again)
+        void use(Game &game, const vector<string> &args);
         // virtual overriden function to be implemented by derived ability classes
         // args holds link id for LinkBoost, Polarize, Upgrade, Download, Scan, and Exchange abilities; 
         // holds row and column for FireWall ability; 
         // holds nothing for Extension
-        virtual bool use(Player &player, Player &opponent, Board &board, string args) = 0;
+        virtual void apply(Game &game, const vector<string> &args) = 0;
         // Getters:
-        char getId() const;
+        string getName() const;
         bool getUsed() const;
         void setUsed();
 };
