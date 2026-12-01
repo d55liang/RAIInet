@@ -3,9 +3,6 @@
 export module link;
 
 import <vector>;
-import position;
-
-using namespace std;
 
 export class Link {
     public:
@@ -20,7 +17,7 @@ export class Link {
         int owner; // player id of the player who owns this link
         LinkType type;
         // holds player id of all players that know what this link is
-        vector<int> playersRevealedTo; 
+        std::vector<int> playersRevealedTo; 
         // how far this link can move in one turn
         int movementDistance = 1;
         // whether this link has been downloaded by a player or not
@@ -28,7 +25,7 @@ export class Link {
     
     public:
         // Constructor:
-        Link(char id, int strength, int owner, Position position, LinkType type);
+        Link(char id, int strength, int owner, LinkType type);
 
         // Public Methods:
         // switches the link's type from Data to Virus or vice versa

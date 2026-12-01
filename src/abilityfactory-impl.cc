@@ -33,7 +33,8 @@ unique_ptr<Ability> AbilityFactory::create(char letter) {
 }
 
 vector<unique_ptr<Ability>> AbilityFactory::createCards(string s) {
-    if (s.size() != 5) throw InvalidCommand{"Ability string must be 5 characters long"};
+    const int argumentsNeeded = 5;
+    if (s.size() != argumentsNeeded) throw InvalidCommand{"Ability string must be 5 characters long"};
 
     vector<unique_ptr<Ability>> abilities;
     for (char letter : s) {
