@@ -11,6 +11,6 @@ export class CommandInterpreter {
     bool readingSequence = false; // disallow nested sequence calls!
 
 public:
-    CommandInterpreter(Game &game); // ctor
+    explicit CommandInterpreter(Game &game); // ctor
     void run(std::istream &in); // run the main game command loop
 };
