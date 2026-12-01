@@ -25,7 +25,7 @@ SRC = graphicsdemo/window.cc graphicsdemo/window-impl.cc \
       src/graphicaldisplay.cc src/graphicaldisplay-impl.cc src/main.cc 
 
 # Dependencies / Modules
-MODULES = iostream cstdlib string fstream memory sstream stdexcept vector utility ctime
+MODULES = iostream cstdlib ctime string fstream memory sstream stdexcept vector utility
 
 ARGS =
 

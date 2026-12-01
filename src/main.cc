@@ -7,6 +7,7 @@ import <stdexcept>;
 import <string>;
 import <cstdlib>;
 import <ctime>;
+import <vector>;
 
 // custom module imports
 import game;
@@ -15,6 +16,7 @@ import abilityfactory;
 import commandinterpreter;
 import textdisplay;
 import graphicaldisplay;
+import player;
 
 using namespace std;
 
