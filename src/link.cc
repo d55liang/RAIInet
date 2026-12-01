@@ -3,7 +3,16 @@ export module link;
 import <vector>;
 import position;
 
+using namespace std;
+
 export class Link {
+    public:
+        enum class LinkType {
+            Data,
+            Virus
+        };
+
+    private:
         char id; // ex. 'a', 'b, 'c', etc.
         int strength;
         int owner; // player id of the player who owns this link
@@ -15,12 +24,8 @@ export class Link {
         int movementDistance = 1;
         // whether this link has been downloaded by a player or not
         int downloaded = false;
+    
     public:
-        enum class LinkType {
-            Data,
-            Virus
-        };
-
         // Constructor:
         Link(char id, int strength, int owner, Position position, LinkType type);
 
@@ -47,5 +52,5 @@ export class Link {
         // Setters:
         void setPosition(Position p);
         void setDownloaded();
-}
+};
 

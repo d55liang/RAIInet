@@ -5,6 +5,8 @@ import <memory>;
 import <vector>;
 import gameoperations;
 
+using namespace std;
+
 export class Ability {
         string name; // full name of the ability (ex. Firewall, LinkBoost, etc.)
         bool used;

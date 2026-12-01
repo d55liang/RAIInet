@@ -5,6 +5,9 @@ import <memory>;
 import <sstream>;
 import <stdexcept>;
 import <string>;
+import <cstdlib>;
+import <ctime>;
+import <vector>;
 
 // custom module imports
 import game;
@@ -13,6 +16,7 @@ import abilityfactory;
 import commandinterpreter;
 import textdisplay;
 import graphicaldisplay;
+import player;
 
 using namespace std;
 
@@ -61,6 +65,9 @@ int main(int argc, char* argv[]) {
             return 1;
         }
     }
+
+    // seed the random sequence
+    srand(time(nullptr));
 
     auto player1Links = makeLinks(link1File, 1);
     auto player2Links = makeLinks(link2File, 2);

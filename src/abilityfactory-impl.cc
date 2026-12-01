@@ -12,21 +12,21 @@ using namespace std;
 unique_ptr<Ability> AbilityFactory::create(char letter) {
     switch (letter) {
         case 'L':
-            return make_unique<LinkBoost>('Link Boost');
+            return make_unique<LinkBoost>("Link Boost");
         case 'F':
-            return make_unique<FireWall>('Firewall');
+            return make_unique<FireWall>("Firewall");
         case 'D':
-            return make_unique<Download>('Download');
+            return make_unique<Download>("Download");
         case 'S':
-            return make_unique<Scan>('Scan');
+            return make_unique<Scan>("Scan");
         case 'P':
-            return make_unique<Polarize>('Polarize');
+            return make_unique<Polarize>("Polarize");
         case 'U':
-            return make_unique<Upgrade>('Upgrade');
+            return make_unique<Upgrade>("Upgrade");
         case 'E':
-            return make_unique<Extension>('Extension');
+            return make_unique<Extension>("Extension");
         case 'X':
-            return make_unique<Exchange>('Exchange');
+            return make_unique<Exchange>("Exchange");
         default:
             return nullptr;
     }

@@ -86,7 +86,7 @@ void GraphicalDisplay::reDrawSummary(int player, const string &summary) {
     // get the new summary that was given to us and parse it
     istringstream lines{summary};
     string line;
-    int textY = boardY + 15; // the starting point should be 15 pixels below summary box starting
+    int textY = panelY + 15; // the starting point should be 15 pixels below summary box starting
     // draw line by line, the new summary
     while (getline(lines, line)) {
 

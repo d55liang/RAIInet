@@ -12,7 +12,7 @@ export class GraphicalDisplay : public Observer {
     struct CellDrawing {
         char symbol = '\0';
         int color = -1;
-    }
+    };
 
     Game &game;
     Xwindow window;
