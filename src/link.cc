@@ -1,3 +1,5 @@
+// Link: represents a piece on the board that is either of type Data or Virus
+// Keeps track of its id, strength, owner, and who knows what it is 
 export module link;
 
 import <vector>;
@@ -16,7 +18,6 @@ export class Link {
         char id; // ex. 'a', 'b, 'c', etc.
         int strength;
         int owner; // player id of the player who owns this link
-        Position position;
         LinkType type;
         // holds player id of all players that know what this link is
         vector<int> playersRevealedTo; 
@@ -44,13 +45,11 @@ export class Link {
         int getOwner() const;
         int getMovementDistance() const;
         char getId() const;
-        Position getPosition() const;
         bool isDownloaded() const;
         bool isRevealedTo(int p) const;
         LinkType getType() const;
 
         // Setters:
-        void setPosition(Position p);
         void setDownloaded();
 };
 

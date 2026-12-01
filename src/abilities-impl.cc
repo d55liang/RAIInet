@@ -41,11 +41,6 @@ void FireWall::apply(GameOperations &game, const vector<string> &args) {
     int row = args[0][0] - '0'; 
     int col = args[1][0] - '0';
 
-    // checking if row and column are within bounds
-    if (row < 0 || row > 7 || col < 0 || col > 7) {
-        throw InvalidCommand{"Firewall expects a row and column from 0 to 7"};
-    }
-
     game.placeFirewall(row, col);
 }
 
