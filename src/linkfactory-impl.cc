@@ -6,7 +6,9 @@ import <vector>;
 import <memory>;
 import <fstream>;
 import <sstream>;
+import <cstdlib>;
 import link;
+import position;
 
 using namespace std;
 
@@ -33,20 +35,20 @@ vector<unique_ptr<Link>> LinkFactory::createLinks(istream& source, int owner) {
     string link;
     int strength;
     Position pos;
-    LinkType type;
+    Link::LinkType type;
     int xPos = 0; // x position for both players is 0
     int yPos = getStartingYPos(owner);
 
     for (int i = 0; i < 8; i++) {
         source >> link; // read first link from the input stream
         strength = link[1] - '0'; // convert char to int
-        pos = {xPos, yPos}; // create new Position object for the link
-        type = (link[0] == 'D') ? LinkType::Data : LinkType::Virus; // set type
+        pos = {yPos, xPos}; // create new Position object for the link
+        type = (link[0] == 'D') ? Link::LinkType::Data : Link::LinkType::Virus; // set type
         links.push_back(make_unique<Link>(id, strength, owner, pos, type)); // add link pointer
 
         // update x and y positions and id for the next link
+        yPos = getNextYPos(owner, xPos, yPos);
         xPos++; 
-        yPos = getNextYPos(xPos, yPos);
         id++;
     }
 
@@ -56,7 +58,7 @@ vector<unique_ptr<Link>> LinkFactory::createLinks(istream& source, int owner) {
 string LinkFactory::createRandomLinkString() {
     vector<string> linkChoices = {"D1", "D2", "D3", "D4", "V1", "V2", "V3", "V4"};
     string linkString = "";
-    srand(time{}); // set random generator to use time as seed so that the random string is different each time
+    // srand(time{}); // set random generator to use time as seed so that the random string is different each time
     for (int i = 0; i < 8; i++) {
         int index = rand() % linkChoices.size(); // pick a random index from the linkChoices vector
         linkString += linkChoices[index] + " "; // add the link at that index to the linkString

@@ -1,7 +1,11 @@
 export module abilities;
 
+import <vector>;
+import <string>;
 import ability;
 import gameoperations;
+
+using namespace std;
 
 // Boosts link movement distance by 1 for the rest of the game
 export class LinkBoost : public Ability {

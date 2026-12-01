@@ -6,7 +6,10 @@ export module linkfactory;
 import <iostream>;
 import <string>;
 import <vector>;
+import <memory>;
 import link;
+
+using namespace std;
 
 export class LinkFactory {
         static const int PLAYER1 = 1;
@@ -23,4 +26,4 @@ export class LinkFactory {
         // public methods that main can call to create links based on given command line arguments
         static std::vector<unique_ptr<Link>> createLinks(std::string s, int owner);
         static std::vector<unique_ptr<Link>> createRandomLinks(int owner);
-}
+};

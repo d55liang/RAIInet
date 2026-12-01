@@ -6,6 +6,8 @@ import <memory>;
 import ability;
 import link;
 
+using namespace std;
+
 export class Player {
         int id;
         vector<unique_ptr<Link>> links;
@@ -41,4 +43,4 @@ export class Player {
 
         // Setters:
         void setExtensionActive(bool active);  
-}
+};

@@ -5,6 +5,8 @@ import <memory>;
 import <sstream>;
 import <stdexcept>;
 import <string>;
+import <cstdlib>;
+import <ctime>;
 
 // custom module imports
 import game;
@@ -61,6 +63,9 @@ int main(int argc, char* argv[]) {
             return 1;
         }
     }
+
+    // seed the random sequence
+    srand(time(nullptr));
 
     auto player1Links = makeLinks(link1File, 1);
     auto player2Links = makeLinks(link2File, 2);
