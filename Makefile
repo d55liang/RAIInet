@@ -22,7 +22,7 @@ SRC = graphicsdemo/window.cc graphicsdemo/window-impl.cc \
       src/linkfactory.cc src/linkfactory-impl.cc \
       src/textdisplay.cc src/textdisplay-impl.cc \
       src/CommandInterpreter.cc src/CommandInterpreter-impl.cc \
-      src/main.cc
+      src/graphicaldisplay.cc src/graphicaldisplay-impl.cc src/main.cc 
 
 # Dependencies / Modules
 MODULES = iostream cstdlib string fstream memory sstream stdexcept vector utility

@@ -3,7 +3,7 @@ export module graphicaldisplay;
 import <string>;
 import game;
 import observer;
-import ../graphicsdemo/xwindow;
+import xwindow;
 
 using namespace std;
 
