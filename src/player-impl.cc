@@ -3,8 +3,8 @@ module player;
 import <vector>;
 import <string>;
 import <memory>;
+import ability;
 import link;
-import abilities;
 
 using namespace std;
 
