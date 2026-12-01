@@ -87,7 +87,7 @@ void Game::move(char link, Direction dir) {
 void Game::useAbility(int id, const vector<string> &args) {
     if (abilityUsed) throw InvalidCommand{"Already used ability this turn"};
     Player &cur = getPlayer(currentPlayer);
-    cur.getAbility(id).use(*this, args);
+    cur.getAbility(id - 1).use(*this, args);
     abilityUsed = true;
     refresh();
 }
@@ -135,7 +135,7 @@ string Game::abilityList(int viewer) const {
     const Player &player = getPlayer(viewer);
     string res = "";
     for (int id = 1; id <= 5; id++) {
-        Ability &ability = player.getAbility(id);
+        Ability &ability = player.getAbility(id - 1);
         if (id >= 2) res += '\n';
         res += to_string(id) + ": ";
         res += ability.getName();
