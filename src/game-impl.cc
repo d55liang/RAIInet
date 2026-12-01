@@ -157,14 +157,6 @@ void Game::download(Link &link, int by) {
 void Game::reveal(Link &link, int to) { link.revealTo(to); }
 
 
-void Game::triggerFirewall(Link &link, int r, int c) {
-    const int owner = link.getOwner();
-    if (!board.isFirewallOf(r, c, opponentOf(owner))) return;
-    for (int p = PLAYER_1; p <= PLAYER_2; p++) reveal(link, p);
-    if (link.getType() == Link::LinkType::Virus) download(link, owner);
-}
-
-
 void Game::grantExtraMove() { movesLeft++; }
 
 
@@ -236,6 +228,14 @@ void Game::placeLinks(int p) {
         if (board.isServerPortOf(r, c, p)) r += forward;
         board.place(&getLink(start + c), r, c);
     }
+}
+
+
+void Game::triggerFirewall(Link &link, int r, int c) {
+    const int owner = link.getOwner();
+    if (!board.isFirewallOf(r, c, opponentOf(owner))) return;
+    for (int p = PLAYER_1; p <= PLAYER_2; p++) reveal(link, p);
+    if (link.getType() == Link::LinkType::Virus) download(link, owner);
 }
 
 

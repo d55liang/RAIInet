@@ -13,9 +13,10 @@ import direction;
 import position;
 import link;
 import subject;
+import gameoperations;
 
 
-export class Game : public Subject {
+export class Game : public Subject, public GameOperations {
      Board board;
      std::vector<std::unique_ptr<Player>> players;
      int currentPlayer = 1;
@@ -43,17 +44,15 @@ export class Game : public Subject {
 
       // ---------- Operations ----------
       // Player by downloads the link and takes it off the board
-      void download(Link &link, int by);
+      void download(Link &link, int by) override;
       // Reveal link to player to
-      void reveal(Link &link, int to);
-      // Applies the firewall at (r, c) to link; no effect if no firewall
-      void triggerFirewall(Link &link, int r, int c);
+      void reveal(Link &link, int to) override;
       // Lets the current player make an extra move in this turn
-      void grantExtraMove();
+      void grantExtraMove() override;
       // Places a firewall belonging to the current player at (r,c)
-      void placeFirewall(int r, int c);
+      void placeFirewall(int r, int c) override;
       // Swaps l1 and l2's positions on the board
-      void swap(Link &l1, Link &l2);
+      void swap(Link &l1, Link &l2) override;
 
       // ---------- Game State ----------
       // Returns true if a player has won the game
@@ -65,9 +64,9 @@ export class Game : public Subject {
 
       // ----- Accessors and Mutators -----
       // Returns the current player's id
-      int currentPlayerId() const;
+      int currentPlayerId() const override;
       // Returns reference to link id and throws if not found
-      Link &getLink(char id) const;
+      Link &getLink(char id) const override;
 
     private:
       // ----- Private Helper Methods -----
@@ -75,6 +74,8 @@ export class Game : public Subject {
       Player &getPlayer(int p) const;
       // Places player p's links on their starting cells
       void placeLinks(int p);
+      // Applies the firewall at (r, c) to link; no effect if no firewall
+      void triggerFirewall(Link &link, int r, int c);
       // Returns the id of p's opponent
       int opponentOf(int p) const;
       // Attack at from battles defender at to
