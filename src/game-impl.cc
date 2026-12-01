@@ -147,6 +147,7 @@ string Game::abilityList(int viewer) const {
 
 // ---------- Operations ----------
 void Game::download(Link &link, int by) {
+    if (link.isDownloaded()) throw InvalidCommand{"Link already downloaded"};
     Position p = board.find(&link);
     if (p.r != -1) board.remove(p.r, p.c);
     getPlayer(by).downloadLink(link);
@@ -186,6 +187,8 @@ void Game::swap(Link &l1, Link &l2) {
     const int dc = p1.c - p2.c;
     if (abs(dr) + abs(dc) != 1) throw InvalidCommand{"Links must be adjacent"};
     board.swap(p1.r, p1.c, p2.r, p2.c);
+    triggerFirewall(l1, p2.r, p2.c);
+    triggerFirewall(l2, p1.r, p1.c);
 }
 
 
