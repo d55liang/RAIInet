@@ -3,7 +3,6 @@ export module ability;
 import <string>;
 import <memory>;
 import <vector>;
-import player;
 
 export class Ability {
         string name; // full name of the ability (ex. Firewall, LinkBoost, etc.)

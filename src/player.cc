@@ -3,8 +3,8 @@ export module player;
 import <vector>;
 import <string>;
 import <memory>;
+import ability;
 import link;
-import abilities;
 
 export class Player {
         int id;
