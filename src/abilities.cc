@@ -1,3 +1,4 @@
+// Abilities: module containing subclasses for each ability card in the game
 export module abilities;
 
 import <vector>;

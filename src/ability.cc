@@ -1,3 +1,4 @@
+// Ability: base class for all ability cards in the game
 export module ability;
 
 import <string>;
@@ -5,23 +6,24 @@ import <memory>;
 import <vector>;
 import gameoperations;
 
-using namespace std;
-
 export class Ability {
-        string name; // full name of the ability (ex. Firewall, LinkBoost, etc.)
+        std::string name; // full name of the ability (ex. Firewall, LinkBoost, etc.)
         bool used;
     public:
         // Constructor:
-        Ability(string name);
-        // function checking if ability can be uses or not (if already used, cannot be used again)
-        void use(GameOperations &game, const vector<string> &args);
+        Ability(std::string name);
+
+        // helper function checking if ability can be used or not (if already used, cannot be used again)
+        void use(GameOperations &game, const std::vector<std::string> &args);
         // virtual overriden function to be implemented by derived ability classes
-        // args holds link id for LinkBoost, Polarize, Upgrade, Download, Scan, and Exchange abilities; 
-        // holds row and column for FireWall ability; 
-        // holds nothing for Extension
-        virtual void apply(GameOperations &game, const vector<string> &args) = 0;
-        // Getters:
-        string getName() const;
+        // args holds: 
+        // - link id for LinkBoost, Polarize, Upgrade, Download, Scan, and Exchange abilities; 
+        // - row and column for FireWall ability; 
+        // - nothing for Extension
+        virtual void apply(GameOperations &game, const std::vector<std::string> &args) = 0;
+
+        // Getters and Setters:
+        std::string getName() const;
         bool getUsed() const;
         void setUsed();
 };

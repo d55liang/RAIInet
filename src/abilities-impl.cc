@@ -1,4 +1,3 @@
-// Abilities: module containing subclasses for each ability card in the game
 module abilities;
 
 import <string>;
