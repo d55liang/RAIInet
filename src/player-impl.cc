@@ -5,6 +5,7 @@ import <string>;
 import <memory>;
 import ability;
 import link;
+import invalidcommand;
 
 using namespace std;
 
@@ -13,7 +14,7 @@ Player::Player(int id, vector<unique_ptr<Ability>> abilities, vector<unique_ptr<
     : id{id}, abilities{move(abilities)}, links{move(links)} {}
 
 void Player::downloadLink(Link &l) {
-    if (l.isDownloaded()) return; // if the link is already downloaded, do nothing
+    if (l.isDownloaded()) throw InvalidCommand{"Link has already been downloaded"};
     if (l.getType() == Link::LinkType::Data) {
         dataDownloaded++;
     } else {
@@ -58,7 +59,7 @@ int Player::getId() const {
 
 Ability &Player::getAbility(int index) const {
     if (index < 0 || index >= abilities.size()) {
-        throw out_of_range("Ability index out of range");
+        throw InvalidCommand("Ability index out of range");
     }
     return *abilities[index];
 }

@@ -6,12 +6,10 @@ import <memory>;
 import ability;
 import link;
 
-using namespace std;
-
 export class Player {
         int id;
-        vector<unique_ptr<Link>> links;
-		vector<unique_ptr<Ability>> abilities;
+        std::vector<std::unique_ptr<Link>> links;
+		std::vector<std::unique_ptr<Ability>> abilities;
         // number of ability cards left to use
         int abilitiesLeft = 5;
         // number of data links downloaded
@@ -22,7 +20,7 @@ export class Player {
         bool extensionActive = false;
     public:
         // Constructor:
-        Player(int id, vector<unique_ptr<Ability>> abilities, vector<unique_ptr<Link>> links);
+        Player(int id, std::vector<std::unique_ptr<Ability>> abilities, std::vector<std::unique_ptr<Link>> links);
         
         // Public Methods:
         // downloads the link l and updates the player's stats accordingly
