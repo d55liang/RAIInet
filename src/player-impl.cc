@@ -39,6 +39,12 @@ int Player::getVirusesDownloaded() const {
 }
 
 int Player::getAbilitiesLeft() const {
+    int abilitiesLeft = 0;
+    for (const auto &ability : abilities) {
+        if (!(ability->getUsed())) {
+            ++abilitiesLeft; // if not used, then do not update the remaining count!
+        }
+    }
     return abilitiesLeft;
 }
 
