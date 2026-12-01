@@ -75,6 +75,12 @@ int main(int argc, char* argv[]) {
 
     TextDisplay textDisplay(game);
     game.attach(&textDisplay);
+    unique_ptr<GraphicalDisplay> graphicalDisplay;
+    if (graphicsEnable) {
+        graphicalDisplay = make_unique<GraphicalDisplay>(game);
+        game.attach(graphicalDisplay.get());
+    }
+
     game.refresh();
 
     CommandInterpreter commands{game};
@@ -84,6 +90,9 @@ int main(int argc, char* argv[]) {
         cout << "Player " << game.winner() << " wins!" << endl;
     }
 
+    if (graphicalDisplay) {
+        game.detach(graphicalDisplay.get());
+    }
     game.detach(&textDisplay);
 
 }   
