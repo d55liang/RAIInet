@@ -75,10 +75,10 @@ int main(int argc, char* argv[]) {
 
     TextDisplay textDisplay(game);
     game.attach(&textDisplay);
-    unique_ptr<GraphicalDisplay> graphicalDisplay;
+    unique_ptr<GraphicalDisplay> x11Display;
     if (graphicsEnable) {
-        graphicalDisplay = make_unique<GraphicalDisplay>(game);
-        game.attach(graphicalDisplay.get());
+        x11Display = make_unique<GraphicalDisplay>(game);
+        game.attach(x11Display.get());
     }
 
     game.refresh();
@@ -90,8 +90,8 @@ int main(int argc, char* argv[]) {
         cout << "Player " << game.winner() << " wins!" << endl;
     }
 
-    if (graphicalDisplay) {
-        game.detach(graphicalDisplay.get());
+    if (x11Display) {
+        game.detach(x11Display.get());
     }
     game.detach(&textDisplay);
 

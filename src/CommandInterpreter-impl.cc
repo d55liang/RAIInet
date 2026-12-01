@@ -7,6 +7,7 @@ import <stdexcept>;
 import <fstream>;
 import <sstream>;
 import game;
+import invalidcommand;
 
 using namespace std;
 
