@@ -4,9 +4,9 @@ import game;
 import observer;
 
 export class TextDisplay : public Observer {
-    Game &game;
+        Game &game;
 
-public:
-    explicit TextDisplay(Game &game);
-    void notify() override;
+    public:
+        explicit TextDisplay(Game &game);
+        void notify() override;
 };

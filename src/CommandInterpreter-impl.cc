@@ -49,7 +49,7 @@ void CommandInterpreter::run(istream &in) {
                 } else if (direction == "right") {
                     game.move(link[0], Direction::Right);
                 } else {
-                    cerr << "Invalid direction: " << direction << '\n';
+                    throw InvalidCommand{"Invalid direction: " + direction};
                 }
             } else if (command == "ability") {
                 int id;

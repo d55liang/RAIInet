@@ -3,8 +3,7 @@ export module invalidcommand;
 import <stdexcept>;
 import <string>;
 
-using namespace std;
-export class InvalidCommand : public runtime_error {
+export class InvalidCommand : public std::runtime_error {
     public:
-        InvalidCommand(const string &message) : runtime_error{message} {}
+        InvalidCommand(const std::string &message) : std::runtime_error{message} {}
 };
