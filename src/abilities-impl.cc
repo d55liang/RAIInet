@@ -16,6 +16,9 @@ void LinkBoost::apply(GameOperations &game, const vector<string> &args) {
     }
     
     Link &link = game.getLink(args[0][0]);
+    if (link.getOwner() != game.currentPlayerId()) {
+        throw InvalidCommand{"Cannot boost opponent's link"};
+    }
     link.boost();
 }
 
@@ -62,8 +65,13 @@ void Download::apply(GameOperations &game, const vector<string> &args) {
         throw InvalidCommand{"Download expects one link ID"};
     }
 
+    Link &link = game.getLink(args[0][0]);
+    if (link.getOwner() == game.currentPlayerId()) {
+        throw InvalidCommand{"Cannot download your own link"};
+    }
+
     // download the given link for the current player
-    game.download(game.getLink(args[0][0]), game.currentPlayerId());
+    game.download(link, game.currentPlayerId());
 }
 
 Scan::Scan(string name) : Ability(name) {}
@@ -97,5 +105,10 @@ void Exchange::apply(GameOperations &game, const vector<string> &args) {
     // swap two given links
     Link &link1 = game.getLink(args[0][0]);
     Link &link2 = game.getLink(args[1][0]);
+
+    if (link1.getOwner() == link2.getOwner()) {
+        throw InvalidCommand{"Cannot exchange links of the same player"};
+    }
+
     game.swap(link1, link2);
 }

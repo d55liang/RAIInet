@@ -21,7 +21,7 @@ export class Link {
         // how far this link can move in one turn
         int movementDistance = 1;
         // whether this link has been downloaded by a player or not
-        int downloaded = false;
+        bool downloaded = false;
     
     public:
         // Constructor:
