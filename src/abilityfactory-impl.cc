@@ -9,6 +9,14 @@ import invalidcommand;
 
 using namespace std;
 
+int AbilityFactory::countCards(char letter, string s) {
+    int count = 0;
+    for (char c : s) {
+        if (c == letter) count++;
+    }
+    return count;
+}
+
 unique_ptr<Ability> AbilityFactory::create(char letter) {
     switch (letter) {
         case 'L':
@@ -35,6 +43,12 @@ unique_ptr<Ability> AbilityFactory::create(char letter) {
 vector<unique_ptr<Ability>> AbilityFactory::createCards(string s) {
     const int argumentsNeeded = 5;
     if (s.size() != argumentsNeeded) throw InvalidCommand{"Ability string must be 5 characters long"};
+
+    for (char letter : {'L', 'F', 'D', 'S', 'P', 'U', 'E', 'X'}) {
+        if (countCards(letter, s) > 2) {
+            throw InvalidCommand{"Cannot have more than 2 of the same ability card"};
+        }
+    }
 
     vector<unique_ptr<Ability>> abilities;
     for (char letter : s) {

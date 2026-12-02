@@ -7,6 +7,7 @@ import <string>;
 import ability;
 
 export class AbilityFactory {
+        int countCards(char letter, std::string s);
     public:
         // creating a single ability card based on the given letter
         static std::unique_ptr<Ability> create(char letter);
