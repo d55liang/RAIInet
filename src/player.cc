@@ -10,8 +10,6 @@ export class Player {
         int id;
         std::vector<std::unique_ptr<Link>> links;
 		std::vector<std::unique_ptr<Ability>> abilities;
-        // number of ability cards left to use
-        int abilitiesLeft = 5;
         // number of data links downloaded
 		int dataDownloaded = 0;
         // number of virus links downloaded
@@ -31,8 +29,9 @@ export class Player {
         // Getters:
         int getDataDownloaded() const;
         int getVirusesDownloaded() const;
-        int getAbilitiesLeft() const
+        int getAbilitiesLeft() const;
         int getId() const;
         Ability &getAbility(int index) const;
         Link *getLink(char id) const;
+
 };

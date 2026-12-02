@@ -3,7 +3,7 @@
 
 export module linkfactory;
 
-import <istream>;
+import <iostream>;
 import <string>;
 import <vector>;
 import <memory>;
