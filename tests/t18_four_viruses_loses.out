@@ -1,8 +1,8 @@
 Player 1:
 Downloaded: 0D, 0V
 Abilities: 5
-a: D1 b: V3 c: D4 d: D3
-e: D2 f: V1 g: V2 h: V4
+a: V4 b: D1 c: V3 d: D3
+e: D4 f: D2 g: V2 h: V1
 ========
 abcSSfgh
 ...de...
@@ -21,8 +21,8 @@ E: ? F: ? G: ? H: ?
 Player 1:
 Downloaded: 0D, 1V
 Abilities: 4
-a: D1 b: V3 c: D4 d: D3
-e: D2 f: V1 g: V2 h: V4
+a: V4 b: D1 c: V3 d: D3
+e: D4 f: D2 g: V2 h: V1
 ========
 abcSSfgh
 ...de...
@@ -81,8 +81,8 @@ E: V4 F: D2 G: D3 H: D4
 Player 1:
 Downloaded: 0D, 1V
 Abilities: 4
-a: D1 b: V3 c: D4 d: D3
-e: D2 f: V1 g: V2 h: V4
+a: V4 b: D1 c: V3 d: D3
+e: D4 f: D2 g: V2 h: V1
 ========
 .bcSSfgh
 a...e...
@@ -101,8 +101,8 @@ E: ? F: ? G: ? H: ?
 Player 1:
 Downloaded: 0D, 2V
 Abilities: 3
-a: D1 b: V3 c: D4 d: D3
-e: D2 f: V1 g: V2 h: V4
+a: V4 b: D1 c: V3 d: D3
+e: D4 f: D2 g: V2 h: V1
 ========
 .bcSSfgh
 a...e...
@@ -161,8 +161,8 @@ E: V4 F: D2 G: D3 H: D4
 Player 1:
 Downloaded: 0D, 2V
 Abilities: 3
-a: D1 b: V3 c: D4 d: D3
-e: D2 f: V1 g: V2 h: V4
+a: V4 b: D1 c: V3 d: D3
+e: D4 f: D2 g: V2 h: V1
 ========
 abcSSfgh
 ........
@@ -201,8 +201,8 @@ E: V4 F: D2 G: D3 H: D4
 Player 1:
 Downloaded: 0D, 2V
 Abilities: 3
-a: D1 b: V3 c: D4 d: D3
-e: D2 f: V1 g: V2 h: V4
+a: V4 b: D1 c: V3 d: D3
+e: D4 f: D2 g: V2 h: V1
 ========
 .bcSSfgh
 a.......
@@ -241,8 +241,8 @@ E: V4 F: D2 G: D3 H: D4
 Player 1:
 Downloaded: 0D, 2V
 Abilities: 3
-a: D1 b: V3 c: D4 d: D3
-e: D2 f: V1 g: V2 h: V4
+a: V4 b: D1 c: V3 d: D3
+e: D4 f: D2 g: V2 h: V1
 ========
 abcSSfgh
 ........
@@ -281,8 +281,8 @@ E: V4 F: D2 G: D3 H: D4
 Player 1:
 Downloaded: 0D, 2V
 Abilities: 3
-a: D1 b: V3 c: D4 d: D3
-e: D2 f: V1 g: V2 h: V4
+a: V4 b: D1 c: V3 d: D3
+e: D4 f: D2 g: V2 h: V1
 ========
 .bcSSfgh
 a.......
@@ -321,8 +321,8 @@ E: V4 F: D2 G: D3 H: D4
 Player 1:
 Downloaded: 0D, 2V
 Abilities: 3
-a: D1 b: V3 c: D4 d: D3
-e: D2 f: V1 g: V2 h: V4
+a: V4 b: D1 c: V3 d: D3
+e: D4 f: D2 g: V2 h: V1
 ========
 abcSSfgh
 ........
@@ -361,8 +361,8 @@ E: V4 F: D2 G: D3 H: D4
 Player 1:
 Downloaded: 0D, 2V
 Abilities: 3
-a: D1 b: V3 c: D4 d: D3
-e: D2 f: V1 g: V2 h: V4
+a: V4 b: D1 c: V3 d: D3
+e: D4 f: D2 g: V2 h: V1
 ========
 .bcSSfgh
 a..D....
@@ -401,8 +401,8 @@ E: V4 F: D2 G: D3 H: D4
 Player 1:
 Downloaded: 0D, 3V
 Abilities: 3
-a: D1 b: V3 c: D4 d: D3
-e: D2 f: V1 g: V2 h: V4
+a: V4 b: D1 c: V3 d: D3
+e: D4 f: D2 g: V2 h: V1
 ========
 abcSSfgh
 ........
@@ -441,8 +441,8 @@ E: V4 F: D2 G: D3 H: D4
 Player 1:
 Downloaded: 0D, 3V
 Abilities: 3
-a: D1 b: V3 c: D4 d: D3
-e: D2 f: V1 g: V2 h: V4
+a: V4 b: D1 c: V3 d: D3
+e: D4 f: D2 g: V2 h: V1
 ========
 .bcSSfgh
 a.......
@@ -481,8 +481,8 @@ E: V4 F: D2 G: D3 H: D4
 Player 1:
 Downloaded: 0D, 3V
 Abilities: 3
-a: D1 b: V3 c: D4 d: D3
-e: D2 f: V1 g: V2 h: V4
+a: V4 b: D1 c: V3 d: D3
+e: D4 f: D2 g: V2 h: V1
 ========
 abcSSfgh
 ........
@@ -521,8 +521,8 @@ E: V4 F: D2 G: D3 H: D4
 Player 1:
 Downloaded: 0D, 3V
 Abilities: 3
-a: D1 b: V3 c: D4 d: D3
-e: D2 f: V1 g: V2 h: V4
+a: V4 b: D1 c: V3 d: D3
+e: D4 f: D2 g: V2 h: V1
 ========
 .bcSSfgh
 a.......
@@ -561,8 +561,8 @@ E: V4 F: D2 G: D3 H: D4
 Player 1:
 Downloaded: 0D, 3V
 Abilities: 3
-a: D1 b: V3 c: D4 d: D3
-e: D2 f: V1 g: V2 h: V4
+a: V4 b: D1 c: V3 d: D3
+e: D4 f: D2 g: V2 h: V1
 ========
 abcSSfgh
 ........
@@ -601,8 +601,8 @@ E: V4 F: D2 G: D3 H: D4
 Player 1:
 Downloaded: 0D, 3V
 Abilities: 3
-a: D1 b: V3 c: D4 d: D3
-e: D2 f: V1 g: V2 h: V4
+a: V4 b: D1 c: V3 d: D3
+e: D4 f: D2 g: V2 h: V1
 ========
 .bcSSfgh
 a...E...
@@ -641,8 +641,8 @@ E: V4 F: D2 G: D3 H: D4
 Player 1:
 Downloaded: 0D, 4V
 Abilities: 3
-a: D1 b: V3 c: D4 d: D3
-e: D2 f: V1 g: V2 h: V4
+a: V4 b: D1 c: V3 d: D3
+e: D4 f: D2 g: V2 h: V1
 ========
 abcSSfgh
 ........
