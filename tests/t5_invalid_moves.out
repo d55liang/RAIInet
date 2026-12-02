@@ -1,0 +1,43 @@
+Player 1:
+Downloaded: 0D, 0V
+Abilities: 5
+a: D1 b: V3 c: D4 d: D3
+e: D2 f: V1 g: V2 h: V4
+========
+abcSSfgh
+...de...
+........
+........
+........
+........
+...DE...
+ABCSSFGH
+========
+Player 2:
+Downloaded: 0D, 0V
+Abilities: 5
+A: ? B: ? C: ? D: ?
+E: ? F: ? G: ? H: ?
+Not your link
+Cannot move off of that edge
+Cannot move onto your own link
+Player 1:
+Downloaded: 0D, 0V
+Abilities: 5
+a: ? b: ? c: ? d: ?
+e: ? f: ? g: ? h: ?
+========
+abcSSfgh
+....e...
+...d....
+........
+........
+........
+...DE...
+ABCSSFGH
+========
+Player 2:
+Downloaded: 0D, 0V
+Abilities: 5
+A: D2 B: D4 C: V3 D: V1
+E: V2 F: V4 G: D1 H: D3
