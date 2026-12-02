@@ -34,7 +34,7 @@ export class Game : public Subject, public GameOperations {
 		
 		// ---------- Views ----------
 		// Character shown at (r, c) to player viewer
-		char cellView(int viewer, int r, int c) const;
+		char cellView(int r, int c) const;
 		// Link's description as viewer sees it
 		std::string linkView(int viewer, char link) const;
 		// Player p's stats as viewer sees them

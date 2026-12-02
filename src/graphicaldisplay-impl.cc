@@ -101,7 +101,7 @@ void GraphicalDisplay::notify() {
     for (int row = 0; row < 8; ++row) {
         for (int col = 0; col < 8; ++col) {
             // get the current game cell's symbol and color
-            char symbol = game.cellView(viewer, row, col);
+            char symbol = game.cellView(row, col);
             int color = getCellColor(viewer, symbol);
             CellDrawing &previous = previousCells[row][col]; // get the previous cell cache!
 
