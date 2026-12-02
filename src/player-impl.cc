@@ -9,6 +9,9 @@ import invalidcommand;
 
 using namespace std;
 
+const int DATA_TO_WIN = 4;
+const int VIRUSES_TO_LOSE = 4;
+
 // Constructor:
 Player::Player(int id, vector<unique_ptr<Ability>> abilities, vector<unique_ptr<Link>> links) 
     : id{id}, abilities{move(abilities)}, links{move(links)} {}
@@ -24,11 +27,11 @@ void Player::downloadLink(Link &l) {
 }
 
 bool Player::hasWon() const {
-    return dataDownloaded >= 4;
+    return dataDownloaded >= DATA_TO_WIN;
 }
 
 bool Player::hasLost() const {
-    return virusesDownloaded >= 4;
+    return virusesDownloaded >= VIRUSES_TO_LOSE;
 }
 
 int Player::getDataDownloaded() const {

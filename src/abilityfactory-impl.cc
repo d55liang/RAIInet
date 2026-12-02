@@ -9,6 +9,8 @@ import invalidcommand;
 
 using namespace std;
 
+const int ABILITIES_PER_PLAYER = 5;
+
 int AbilityFactory::countCards(char letter, string s) {
     int count = 0;
     for (char c : s) {
@@ -41,8 +43,7 @@ unique_ptr<Ability> AbilityFactory::create(char letter) {
 }
 
 vector<unique_ptr<Ability>> AbilityFactory::createCards(string s) {
-    const int argumentsNeeded = 5;
-    if (s.size() != argumentsNeeded) throw InvalidCommand{"Ability string must be 5 characters long"};
+    if (s.size() != ABILITIES_PER_PLAYER) throw InvalidCommand{"Ability string must be 5 characters long"};
 
     for (char letter : {'L', 'F', 'D', 'S', 'P', 'U', 'E', 'X'}) {
         if (countCards(letter, s) > 2) {

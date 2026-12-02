@@ -12,6 +12,9 @@ import invalidcommand;
 
 using namespace std;
 
+const int PLAYER_1 = 1;
+const int LINKS_PER_PLAYER = 8;
+
 // overload createLinks to take an input stream
 vector<unique_ptr<Link>> LinkFactory::createLinks(istream& source, int owner) {
     vector<string> linkChoices = {"D1", "D2", "D3", "D4", "V1", "V2", "V3", "V4"};
@@ -21,7 +24,7 @@ vector<unique_ptr<Link>> LinkFactory::createLinks(istream& source, int owner) {
     int strength;
     Link::LinkType type;
 
-    for (int i = 0; i < 8; i++) {
+    for (int i = 0; i < LINKS_PER_PLAYER; i++) {
         source >> link; // read first link from the input stream
 
         // checking if the given link is in available options; if yes, remove from options, otherwise throw InvalidCommand
@@ -45,7 +48,7 @@ vector<unique_ptr<Link>> LinkFactory::createLinks(istream& source, int owner) {
 string LinkFactory::createRandomLinkString() {
     vector<string> linkChoices = {"D1", "D2", "D3", "D4", "V1", "V2", "V3", "V4"};
     string linkString = "";
-    for (int i = 0; i < 8; i++) {
+    for (int i = 0; i < LINKS_PER_PLAYER; i++) {
         int index = rand() % linkChoices.size(); // pick a random index from the linkChoices vector
         linkString += linkChoices[index] + " "; // add the link at that index to the linkString
         linkChoices.erase(linkChoices.begin() + index); // remove the link from the linkChoices vector so that it is not chosen again
