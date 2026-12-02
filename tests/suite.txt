@@ -1,0 +1,15 @@
+tests/t1_visibility_move
+tests/t2_scan
+tests/t3_download_virus
+tests/t4_battle_attacker_wins
+tests/t5_invalid_moves
+tests/t6_own_server_port
+tests/t7_unknown_command
+tests/t8_link_boost
+tests/t9_polarize
+tests/t10_firewall_virus
+tests/t11_one_ability_per_turn
+tests/t12_duplicate_download
+tests/t13_firewall_data
+tests/t14_bad_command_arguments
+tests/t15_quit

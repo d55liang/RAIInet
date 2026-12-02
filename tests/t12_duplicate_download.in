@@ -1,0 +1,7 @@
+move d down
+move D up
+ability 3 D
+move d down
+ability 3 D
+abilities
+quit
