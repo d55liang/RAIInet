@@ -1,5 +1,6 @@
 module linkfactory;
 
+import <algorithm>;
 import <string>;
 import <vector>;
 import <memory>;
@@ -11,18 +12,27 @@ import invalidcommand;
 
 using namespace std;
 
+const int PLAYER_1 = 1;
+const int LINKS_PER_PLAYER = 8;
+
 // overload createLinks to take an input stream
 vector<unique_ptr<Link>> LinkFactory::createLinks(istream& source, int owner) {
+    vector<string> linkChoices = {"D1", "D2", "D3", "D4", "V1", "V2", "V3", "V4"};
     vector<unique_ptr<Link>> links;
-    char id = (owner == PLAYER1) ? 'a' : 'A'; // char ids for links start at a/A, increase for each link created
+    char id = (owner == PLAYER_1) ? 'a' : 'A'; // char ids for links start at a/A, increase for each link created
     string link;
     int strength;
     Link::LinkType type;
 
-    for (int i = 0; i < 8; i++) {
+    for (int i = 0; i < LINKS_PER_PLAYER; i++) {
         source >> link; // read first link from the input stream
-        if (link.size() != 2 || (link[0] != 'D' && link[0] != 'V') || (link[1] < '1' || link[1] > '4')) {
+
+        // checking if the given link is in available options; if yes, remove from options, otherwise throw InvalidCommand
+        auto it = find(linkChoices.begin(), linkChoices.end(), link);
+        if (it == linkChoices.end()) {
             throw InvalidCommand{"Invalid link format: " + link};
+        } else {
+            linkChoices.erase(it);
         }
 
         strength = link[1] - '0'; // convert strength char to int
@@ -38,7 +48,7 @@ vector<unique_ptr<Link>> LinkFactory::createLinks(istream& source, int owner) {
 string LinkFactory::createRandomLinkString() {
     vector<string> linkChoices = {"D1", "D2", "D3", "D4", "V1", "V2", "V3", "V4"};
     string linkString = "";
-    for (int i = 0; i < 8; i++) {
+    for (int i = 0; i < LINKS_PER_PLAYER; i++) {
         int index = rand() % linkChoices.size(); // pick a random index from the linkChoices vector
         linkString += linkChoices[index] + " "; // add the link at that index to the linkString
         linkChoices.erase(linkChoices.begin() + index); // remove the link from the linkChoices vector so that it is not chosen again
@@ -49,6 +59,12 @@ string LinkFactory::createRandomLinkString() {
 // overload createLinks for taking a filename
 vector<unique_ptr<Link>> LinkFactory::createLinks(const string &s, int owner) {
     ifstream file(s);
+
+    // if file not readable
+    if (!file) {
+        throw InvalidCommand{"Could not open file: " + s};
+    }
+    
     return createLinks(file, owner); // call createLinks with the file stream as the input stream
 }
 

@@ -10,7 +10,7 @@ TARGET = raiinet
 # Add the remaining game source files before main.cc
 SRC = graphicsdemo/window.cc graphicsdemo/window-impl.cc \
       src/observer.cc src/subject.cc src/subject-impl.cc \
-      src/position.cc src/direction.cc src/invalidcommand.cc \
+      src/position.cc src/direction.cc src/invalidcommand.cc src/invalidcommand-impl.cc \
       src/link.cc src/link-impl.cc src/gameoperations.cc \
       src/cell.cc src/cell-impl.cc \
       src/board.cc src/board-impl.cc \
@@ -25,7 +25,7 @@ SRC = graphicsdemo/window.cc graphicsdemo/window-impl.cc \
       src/graphicaldisplay.cc src/graphicaldisplay-impl.cc src/main.cc 
 
 # Dependencies / Modules
-MODULES = iostream cstdlib ctime string fstream memory sstream stdexcept vector utility
+MODULES = iostream cstdlib ctime string fstream memory sstream stdexcept vector utility algorithm
 
 ARGS =
 

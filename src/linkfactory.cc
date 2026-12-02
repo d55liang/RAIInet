@@ -10,7 +10,6 @@ import <memory>;
 import link;
 
 export class LinkFactory {
-        static const int PLAYER1 = 1;
         // generates the vector of Link pointers from a given input stream (file or string)
         static std::vector<std::unique_ptr<Link>> createLinks(std::istream& source, int owner);
         // generates a random string of 8 links (4 data and 4 virus) to be used for creating Link objects

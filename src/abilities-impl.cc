@@ -11,18 +11,21 @@ using namespace std;
 LinkBoost::LinkBoost(string name) : Ability(name) {}
 
 void LinkBoost::apply(GameOperations &game, const vector<string> &args) {
-    if (args.size() != 1 || args[0].size() != 1) {
+    if (!isGivenOneLinkId(args)) {
         throw InvalidCommand{"LinkBoost expects one link ID"};
     }
     
     Link &link = game.getLink(args[0][0]);
+    if (link.getOwner() != game.currentPlayerId()) {
+        throw InvalidCommand{"Cannot boost opponent's link"};
+    }
     link.boost();
 }
 
 Polarize::Polarize(string name) : Ability(name) {}
 
 void Polarize::apply(GameOperations &game, const vector<string> &args) {
-    if (args.size() != 1 || args[0].size() != 1) {
+    if (!isGivenOneLinkId(args)) {
         throw InvalidCommand{"Polarize expects one link ID"};
     }
     
@@ -47,7 +50,7 @@ void FireWall::apply(GameOperations &game, const vector<string> &args) {
 Upgrade::Upgrade(string name) : Ability(name) {}
 
 void Upgrade::apply(GameOperations &game, const vector<string> &args) {
-    if (args.size() != 1 || args[0].size() != 1) {
+    if (!isGivenOneLinkId(args)) {
         throw InvalidCommand{"Upgrade expects one link ID"};
     }
 
@@ -58,18 +61,23 @@ void Upgrade::apply(GameOperations &game, const vector<string> &args) {
 Download::Download(string name) : Ability(name) {}
 
 void Download::apply(GameOperations &game, const vector<string> &args) {
-    if (args.size() != 1 || args[0].size() != 1) {
+    if (!isGivenOneLinkId(args)) {
         throw InvalidCommand{"Download expects one link ID"};
     }
 
+    Link &link = game.getLink(args[0][0]);
+    if (link.getOwner() == game.currentPlayerId()) {
+        throw InvalidCommand{"Cannot download your own link"};
+    }
+
     // download the given link for the current player
-    game.download(game.getLink(args[0][0]), game.currentPlayerId());
+    game.download(link, game.currentPlayerId());
 }
 
 Scan::Scan(string name) : Ability(name) {}
 
 void Scan::apply(GameOperations &game, const vector<string> &args) {
-    if (args.size() != 1 || args[0].size() != 1) {
+    if (!isGivenOneLinkId(args)) {
         throw InvalidCommand{"Scan expects one link ID"};
     }
 
@@ -97,5 +105,10 @@ void Exchange::apply(GameOperations &game, const vector<string> &args) {
     // swap two given links
     Link &link1 = game.getLink(args[0][0]);
     Link &link2 = game.getLink(args[1][0]);
+
+    if (link1.getOwner() == link2.getOwner()) {
+        throw InvalidCommand{"Cannot exchange links of the same player"};
+    }
+
     game.swap(link1, link2);
 }

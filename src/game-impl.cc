@@ -94,7 +94,7 @@ void Game::useAbility(int id, const vector<string> &args) {
 
 
 // ---------- Views ----------
-char Game::cellView(int viewer, int r, int c) const {
+char Game::cellView(int r, int c) const {
     if (Link *link = board.linkAt(r, c)) return link->getId();
     if (board.isServerPortOf(r, c, PLAYER_1) ||
         board.isServerPortOf(r, c, PLAYER_2)) return 'S';
