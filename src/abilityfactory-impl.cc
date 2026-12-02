@@ -5,10 +5,10 @@ import <memory>;
 import <string>;
 import ability;
 import abilities;
+import invalidcommand;
 
 using namespace std;
 
-// Creating an instance of the desired subclass of Ability based on the given letter
 unique_ptr<Ability> AbilityFactory::create(char letter) {
     switch (letter) {
         case 'L':
@@ -28,11 +28,14 @@ unique_ptr<Ability> AbilityFactory::create(char letter) {
         case 'X':
             return make_unique<Exchange>("Exchange");
         default:
-            return nullptr;
+            throw InvalidCommand{"Invalid ability letter"};
     }
 }
 
 vector<unique_ptr<Ability>> AbilityFactory::createCards(string s) {
+    const int argumentsNeeded = 5;
+    if (s.size() != argumentsNeeded) throw InvalidCommand{"Ability string must be 5 characters long"};
+
     vector<unique_ptr<Ability>> abilities;
     for (char letter : s) {
         abilities.push_back(create(letter)); // create every ability in the string

@@ -3,6 +3,7 @@ module ability;
 import <string>;
 import <memory>;
 import <vector>;
+import invalidcommand;
 import gameoperations;
 
 using namespace std;
@@ -10,11 +11,9 @@ using namespace std;
 Ability::Ability(string name) : name(name), used(false) {}
 
 void Ability::use(GameOperations &game, const vector<string> &args) {
-    if (used) {
-        throw runtime_error("Ability has already been used.");
-    }
+    if (used) throw InvalidCommand{"Ability has already been used"};
     apply(game, args);
-    used = true;
+    setUsed();
 }
 
 string Ability::getName() const {
