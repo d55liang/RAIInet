@@ -16,6 +16,9 @@ export class Ability {
         // - row and column for FireWall ability; 
         // - nothing for Extension
         virtual void apply(GameOperations &game, const std::vector<std::string> &args) = 0;
+
+        //helper function to check if parameters contain exactly one link id (for abilities that require a link id)
+        bool isGivenOneLinkId(const std::vector<std::string> &args);
     public:
         // Constructor:
         Ability(std::string name);

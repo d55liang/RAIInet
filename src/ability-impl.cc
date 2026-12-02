@@ -10,6 +10,10 @@ using namespace std;
 
 Ability::Ability(string name) : name(name), used(false) {}
 
+bool Ability::isGivenOneLinkId(const vector<string> &args) {
+    return args.size() == 1 && args[0].size() == 1;
+}
+
 void Ability::use(GameOperations &game, const vector<string> &args) {
     if (used) throw InvalidCommand{"Ability has already been used"};
     apply(game, args);
