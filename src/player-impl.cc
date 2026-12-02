@@ -49,10 +49,6 @@ int Player::getAbilitiesLeft() const {
     return abilitiesLeft;
 }
 
-bool Player::getExtensionActive() const {
-    return extensionActive;
-}
-
 int Player::getId() const {
     return id;
 }
@@ -72,8 +68,3 @@ Link *Player::getLink(char id) const {
     }
     return nullptr; // return nullptr if no link with the given id is found
 }
-
-void Player::setExtensionActive(bool active) {
-    extensionActive = active;
-}
-

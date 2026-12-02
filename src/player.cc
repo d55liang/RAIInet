@@ -16,8 +16,6 @@ export class Player {
 		int dataDownloaded = 0;
         // number of virus links downloaded
 		int virusesDownloaded = 0;
-        // whether the player has activated the extension ability (lets player move twice)
-        bool extensionActive = false;
     public:
         // Constructor:
         Player(int id, std::vector<std::unique_ptr<Ability>> abilities, std::vector<std::unique_ptr<Link>> links);
@@ -33,12 +31,8 @@ export class Player {
         // Getters:
         int getDataDownloaded() const;
         int getVirusesDownloaded() const;
-        int getAbilitiesLeft() const;
-        bool getExtensionActive() const;
+        int getAbilitiesLeft() const
         int getId() const;
         Ability &getAbility(int index) const;
         Link *getLink(char id) const;
-
-        // Setters:
-        void setExtensionActive(bool active);  
 };
