@@ -1,0 +1,17 @@
+ability 3 D
+move d down
+move C up
+move d down
+move C left
+move d down
+move H up
+move d down
+move H down
+move d down
+move H up
+move d left
+move H down
+move d down
+move H up
+move d down
+quit

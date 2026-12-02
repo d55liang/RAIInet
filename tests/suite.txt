@@ -13,3 +13,11 @@ tests/t12_duplicate_download
 tests/t13_firewall_data
 tests/t14_bad_command_arguments
 tests/t15_quit
+tests/t16_firewall_missing_args
+tests/t17_four_data_wins
+tests/t18_four_viruses_loses
+tests/t19_far_edge_download
+tests/t20_opponent_server_port
+tests/t21_upgrade
+tests/t22_extension
+tests/t23_exchange

@@ -1,0 +1,34 @@
+ability 1 A
+move a down
+ability 1 d
+move H up
+ability 2 B
+move a up
+ability 2 e
+move H up
+move a down
+move D up
+move a up
+move D up
+move a down
+move D up
+move a up
+move D up
+move a down
+move D up
+move a up
+move D up
+move a down
+move E up
+move a up
+move E up
+move a down
+move E up
+move a up
+move E up
+move a down
+move E up
+move a up
+move E up
+board
+quit
