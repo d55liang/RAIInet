@@ -19,7 +19,7 @@ const int LINKS_PER_PLAYER = 8;
 vector<unique_ptr<Link>> LinkFactory::createLinks(istream& source, int owner) {
     vector<string> linkChoices = {"D1", "D2", "D3", "D4", "V1", "V2", "V3", "V4"};
     vector<unique_ptr<Link>> links;
-    char id = (owner == PLAYER1) ? 'a' : 'A'; // char ids for links start at a/A, increase for each link created
+    char id = (owner == PLAYER_1) ? 'a' : 'A'; // char ids for links start at a/A, increase for each link created
     string link;
     int strength;
     Link::LinkType type;

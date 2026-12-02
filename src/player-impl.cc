@@ -14,7 +14,7 @@ const int VIRUSES_TO_LOSE = 4;
 
 // Constructor:
 Player::Player(int id, vector<unique_ptr<Ability>> abilities, vector<unique_ptr<Link>> links) 
-    : id{id}, abilities{move(abilities)}, links{move(links)} {}
+    : id{id}, links{move(links)}, abilities{move(abilities)} {}
 
 void Player::downloadLink(Link &l) {
     if (l.isDownloaded()) throw InvalidCommand{"Link has already been downloaded"};
@@ -57,7 +57,7 @@ int Player::getId() const {
 }
 
 Ability &Player::getAbility(int index) const {
-    if (index < 0 || index >= abilities.size()) {
+    if (index < 0 || index >= static_cast<int>(abilities.size())) {
         throw InvalidCommand("Ability index out of range");
     }
     return *abilities[index];
