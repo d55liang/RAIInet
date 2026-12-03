@@ -32,8 +32,10 @@ Game::Game(vector<unique_ptr<Player>> ps) : players{std::move(ps)} {
 // ---------- Commands ----------
 void Game::move(char link, Direction dir) {
     // Check if link is valid for the current player
-    const char start = currentPlayer == PLAYER_1 ? 'a' : 'A';
-    if (link < start || link > start + 7) {
+    if (!isOwnLink(currentPlayer, link)) {
+        if (!isOwnLink(opponentOf(currentPlayer), link)) {
+            throw InvalidCommand{"Link does not exist"};
+        }
         throw InvalidCommand{"Not your link"};
     }
     Link &l = getLink(link);
@@ -263,4 +265,10 @@ void Game::endTurn() {
         abilityUsed = false;
     }
     refresh();
+}
+
+
+bool Game::isOwnLink(int p, char c) const {
+    const char start = p == PLAYER_1 ? 'a' : 'A';
+    return c >= start && c <= start + 7;
 }

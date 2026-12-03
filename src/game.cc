@@ -82,4 +82,6 @@ export class Game : public Subject, public GameOperations {
 		void battle(Link &attacker, Link &defender, Position from, Position to);
 		// Uses a move and ends a turn if no move is left; then redraws
 		void endTurn();
+    // Checks if c is player p's link
+    bool isOwnLink(int p, char c) const;
 };

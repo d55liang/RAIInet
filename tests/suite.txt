@@ -21,3 +21,4 @@ tests/t20_opponent_server_port
 tests/t21_upgrade
 tests/t22_extension
 tests/t23_exchange
+tests/t24_nonexistent_link
