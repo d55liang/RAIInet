@@ -10,6 +10,7 @@ import gameoperations;
 export class LinkBoost : public Ability {
     public:
         LinkBoost(std::string name);
+    private:
         void apply(GameOperations &game, const std::vector<std::string> &args) override;
 };
 
@@ -17,6 +18,7 @@ export class LinkBoost : public Ability {
 export class Polarize : public Ability {
     public:
         Polarize(std::string name);
+    private:
         void apply(GameOperations &game, const std::vector<std::string> &args) override;
 };
 
@@ -25,6 +27,7 @@ export class Polarize : public Ability {
 export class FireWall : public Ability {
     public:
         FireWall(std::string name);
+    private:
         void apply(GameOperations &game, const std::vector<std::string> &args) override;
 };
 
@@ -32,6 +35,7 @@ export class FireWall : public Ability {
 export class Upgrade : public Ability {
     public:
         Upgrade(std::string name);
+    private:
         void apply(GameOperations &game, const std::vector<std::string> &args) override;
 };
 
@@ -39,6 +43,7 @@ export class Upgrade : public Ability {
 export class Download : public Ability {
     public:
         Download(std::string name);
+    private:
         void apply(GameOperations &game, const std::vector<std::string> &args) override;
 };
 
@@ -46,6 +51,7 @@ export class Download : public Ability {
 export class Scan : public Ability {
     public:
         Scan(std::string name);
+    private:
         void apply(GameOperations &game, const  std::vector<std::string> &args) override;
 };
 
@@ -53,6 +59,7 @@ export class Scan : public Ability {
 export class Extension : public Ability {
     public:
         Extension(std::string name);
+    private:
         void apply(GameOperations &game, const std::vector<std::string> &args) override;
 };
 
@@ -60,5 +67,6 @@ export class Extension : public Ability {
 export class Exchange : public Ability {
     public:
         Exchange(std::string name);
+    private:
         void apply(GameOperations &game, const std::vector<std::string> &args) override;
 };
