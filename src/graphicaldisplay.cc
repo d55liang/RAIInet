@@ -4,6 +4,7 @@ import <string>;
 import game;
 import observer;
 import xwindow;
+import constants;
 
 export class GraphicalDisplay : public Observer {
         struct CellDrawing {
@@ -14,8 +15,8 @@ export class GraphicalDisplay : public Observer {
         Game &game;
         Xwindow window;
 
-        CellDrawing previousCells[8][8]{};
-        std::string previousSummaries[2];
+        CellDrawing previousCells[BOARD_SIZE][BOARD_SIZE]{};
+        std::string previousSummaries[NUM_PLAYERS];
 
         void reDrawCell(int row, int col, char symbol, int color);
         void reDrawSummary(int player, const std::string &summary);

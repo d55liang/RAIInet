@@ -9,6 +9,7 @@ import <sstream>;
 import game;
 import direction;
 import invalidcommand;
+import constants;
 
 using namespace std;
 
@@ -55,7 +56,7 @@ void CommandInterpreter::run(istream &in) {
                 int id;
 
                 // once again, look out for invalid input or out of bounds!
-                if (!(input >> id) || id < 1 || id > 5) {
+                if (!(input >> id) || id < 1 || id > ABILITIES_PER_PLAYER) {
                     throw InvalidCommand{"Usage: ability <1-5> [arguments]"};
                 }
                 vector<string> args;

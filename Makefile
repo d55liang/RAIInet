@@ -8,7 +8,7 @@
 TARGET = raiinet
 
 # Add the remaining game source files before main.cc
-SRC = src/window.cc src/window-impl.cc \
+SRC = src/window.cc src/window-impl.cc src/constants.cc \
       src/observer.cc src/subject.cc src/subject-impl.cc \
       src/position.cc src/direction.cc src/invalidcommand.cc src/invalidcommand-impl.cc \
       src/link.cc src/link-impl.cc src/gameoperations.cc \

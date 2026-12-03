@@ -3,13 +3,10 @@ import <vector>;
 import link;
 import cell;
 import position;
+import constants;
 
 
 using namespace std;
-
-
-const int PLAYER_1 = 1;
-const int PLAYER_2 = 2;
 
 
 Board::Board() : cells(rows, vector<Cell>(cols)) {

@@ -2,6 +2,7 @@ module textdisplay;
 
 import <iostream>;
 import game;
+import constants;
 
 using namespace std;
 
@@ -12,16 +13,16 @@ TextDisplay::TextDisplay(Game &game) : game{game} {}
 void TextDisplay::notify() {
     int viewer = game.currentPlayerId();
 
-    cout << game.playerView(viewer, 1) << '\n';
+    cout << game.playerView(viewer, PLAYER_1) << '\n';
     cout << "========\n";
 
-    for (int row = 0; row < 8; ++row) {
-        for (int col = 0; col < 8; ++col) {
+    for (int row = 0; row < BOARD_SIZE; ++row) {
+        for (int col = 0; col < BOARD_SIZE; ++col) {
             cout << game.cellView(row, col);
         }
         cout << '\n';
     }
 
     cout << "========\n";
-    cout << game.playerView(viewer, 2) << '\n';
+    cout << game.playerView(viewer, PLAYER_2) << '\n';
 }
