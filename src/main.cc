@@ -17,6 +17,7 @@ import commandinterpreter;
 import textdisplay;
 import graphicaldisplay;
 import player;
+import invalidcommand;
 
 using namespace std;
 
@@ -69,14 +70,21 @@ int main(int argc, char* argv[]) {
     // seed the random sequence
     srand(time(nullptr));
 
-    auto player1Links = makeLinks(link1File, 1);
-    auto player2Links = makeLinks(link2File, 2);
-    auto player1Cards = AbilityFactory::createCards(ability1);
-    auto player2Cards = AbilityFactory::createCards(ability2);
-    
     vector<unique_ptr<Player>> players;
-    players.push_back(make_unique<Player>(1, std::move(player1Cards), std::move(player1Links)));
-    players.push_back(make_unique<Player>(2, std::move(player2Cards), std::move(player2Links)));
+
+    try {
+        auto player1Links = makeLinks(link1File, 1);
+        auto player2Links = makeLinks(link2File, 2);
+
+        auto player1Cards = AbilityFactory::createCards(ability1);
+        auto player2Cards = AbilityFactory::createCards(ability2);
+    
+        players.push_back(make_unique<Player>(1, std::move(player1Cards), std::move(player1Links)));
+        players.push_back(make_unique<Player>(2, std::move(player2Cards), std::move(player2Links)));
+    } catch (const InvalidCommand &e) {
+        cerr << e.what() << endl;
+        return 1;
+    }
     
     Game game{std::move(players)};
 

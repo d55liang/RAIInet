@@ -1,8 +1,8 @@
 Player 1:
 Downloaded: 0D, 0V
 Abilities: 5
-a: V4 b: D1 c: V3 d: D3
-e: D4 f: D2 g: V2 h: V1
+a: D1 b: V3 c: D4 d: D3
+e: D2 f: V1 g: V2 h: V4
 ========
 abcSSfgh
 ...de...
@@ -36,13 +36,13 @@ ABCSSFGH
 Player 2:
 Downloaded: 0D, 0V
 Abilities: 5
-A: D1 B: D3 C: V4 D: V1
-E: D4 F: D2 G: V2 H: V3
+A: D2 B: D4 C: V3 D: V1
+E: V2 F: V4 G: D1 H: D3
 Player 1:
 Downloaded: 0D, 0V
 Abilities: 5
-a: V4 b: D1 c: V3 d: D3
-e: D4 f: D2 g: V2 h: V1
+a: D1 b: V3 c: D4 d: D3
+e: D2 f: V1 g: V2 h: V4
 ========
 abcSSfgh
 ....e...
@@ -61,8 +61,8 @@ E: ? F: ? G: ? H: ?
 Player 1:
 Downloaded: 0D, 1V
 Abilities: 4
-a: V4 b: D1 c: V3 d: D3
-e: D4 f: D2 g: V2 h: V1
+a: D1 b: V3 c: D4 d: D3
+e: D2 f: V1 g: V2 h: V4
 ========
 abcSSfgh
 ....e...
