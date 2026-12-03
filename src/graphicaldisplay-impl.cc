@@ -4,6 +4,7 @@ import <sstream>;
 import <string>;
 import game;
 import xwindow;
+import constants;
 
 using namespace std;
 
@@ -18,7 +19,7 @@ const int PANEL_GAP = 20;     // Space between the two summary panels
 // The ctor for this class, I'll make a window 800 by 360 for now ( I might change later after testing)
 GraphicalDisplay::GraphicalDisplay(Game &game) : game{game}, window{570, 385} {
     window.drawString(BOARD_X, 25, "RAIInet"); // draw the title
-    window.fillRectangle(BOARD_X, 32, 8 * CELL_SIZE, 2, Xwindow::Blue); // give it a blue border
+    window.fillRectangle(BOARD_X, 32, BOARD_SIZE * CELL_SIZE, 2, Xwindow::Blue); // give it a blue border
 }
 
 int GraphicalDisplay::getCellColor(int viewer, char symbol) const {
@@ -98,8 +99,8 @@ void GraphicalDisplay::reDrawSummary(int player, const string &summary) {
 void GraphicalDisplay::notify() {
     const int viewer = game.currentPlayerId(); // get the current player
     // go cell by cell, to see if anything has changed or not
-    for (int row = 0; row < 8; ++row) {
-        for (int col = 0; col < 8; ++col) {
+    for (int row = 0; row < BOARD_SIZE; ++row) {
+        for (int col = 0; col < BOARD_SIZE; ++col) {
             // get the current game cell's symbol and color
             char symbol = game.cellView(row, col);
             int color = getCellColor(viewer, symbol);
@@ -114,7 +115,7 @@ void GraphicalDisplay::notify() {
         }
     }
     // go through all players (good design for 4 players design btw)
-    for (int player = 1; player <= 2; ++player) {
+    for (int player = 1; player <= NUM_PLAYERS; ++player) {
         // get the player's new summary
         string summary = game.playerView(viewer, player);
         string &previous = previousSummaries[player - 1]; // get the old summary as well

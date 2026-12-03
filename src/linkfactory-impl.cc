@@ -9,15 +9,16 @@ import <sstream>;
 import <cstdlib>;
 import link;
 import invalidcommand;
+import constants;
 
 using namespace std;
 
-const int PLAYER_1 = 1;
-const int LINKS_PER_PLAYER = 8;
+// Every link a player starts with; data and viruses of each strength
+const vector<string> ALL_LINKS = {"D1", "D2", "D3", "D4", "V1", "V2", "V3", "V4"};
 
 // overload createLinks to take an input stream
 vector<unique_ptr<Link>> LinkFactory::createLinks(istream& source, int owner) {
-    vector<string> linkChoices = {"D1", "D2", "D3", "D4", "V1", "V2", "V3", "V4"};
+    vector<string> linkChoices = ALL_LINKS;
     vector<unique_ptr<Link>> links;
     char id = (owner == PLAYER_1) ? 'a' : 'A'; // char ids for links start at a/A, increase for each link created
     string link;
@@ -25,7 +26,10 @@ vector<unique_ptr<Link>> LinkFactory::createLinks(istream& source, int owner) {
     Link::LinkType type;
 
     for (int i = 0; i < LINKS_PER_PLAYER; i++) {
-        source >> link; // read first link from the input stream
+        if (!(source >> link)) { // read link from the input stream
+            // stop and throw if file runs out
+            throw InvalidCommand{"Not enough links in file"};
+        }
 
         // checking if the given link is in available options; if yes, remove from options, otherwise throw InvalidCommand
         auto it = find(linkChoices.begin(), linkChoices.end(), link);
@@ -44,9 +48,9 @@ vector<unique_ptr<Link>> LinkFactory::createLinks(istream& source, int owner) {
     return links;
 }
 
-// generating a random order of the 8 links
+// generating a random order of the links
 string LinkFactory::createRandomLinkString() {
-    vector<string> linkChoices = {"D1", "D2", "D3", "D4", "V1", "V2", "V3", "V4"};
+    vector<string> linkChoices = ALL_LINKS;
     string linkString = "";
     for (int i = 0; i < LINKS_PER_PLAYER; i++) {
         int index = rand() % linkChoices.size(); // pick a random index from the linkChoices vector

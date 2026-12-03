@@ -6,10 +6,11 @@ import <string>;
 import ability;
 import abilities;
 import invalidcommand;
+import constants;
 
 using namespace std;
 
-const int ABILITIES_PER_PLAYER = 5;
+const int MAX_COPIES_PER_ABILITY = 2;
 
 int AbilityFactory::countCards(char letter, string s) {
     int count = 0;
@@ -46,7 +47,7 @@ vector<unique_ptr<Ability>> AbilityFactory::createCards(string s) {
     if (s.size() != ABILITIES_PER_PLAYER) throw InvalidCommand{"Ability string must be 5 characters long"};
 
     for (char letter : {'L', 'F', 'D', 'S', 'P', 'U', 'E', 'X'}) {
-        if (countCards(letter, s) > 2) {
+        if (countCards(letter, s) > MAX_COPIES_PER_ABILITY) {
             throw InvalidCommand{"Cannot have more than 2 of the same ability card"};
         }
     }

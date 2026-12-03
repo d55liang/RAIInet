@@ -4,11 +4,12 @@ import <vector>;
 import link;
 import cell;
 import position;
+import constants;
 
 
 export class Board {
-		inline static const int rows = 8;
-		inline static const int cols = 8;
+		inline static const int rows = BOARD_SIZE;
+		inline static const int cols = BOARD_SIZE;
 		std::vector<std::vector<Cell>> cells;
     public:
 		// Constructor; builds an empty board

@@ -22,3 +22,4 @@ tests/t21_upgrade
 tests/t22_extension
 tests/t23_exchange
 tests/t24_nonexistent_link
+tests/t25_short_link_file
