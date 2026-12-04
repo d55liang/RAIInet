@@ -14,7 +14,7 @@
 skinparam linetype ortho
 skinparam classAttributeIconSize 0
 skinparam shadowing false
-skinparam nodesep 40
+skinparam nodesep 90
 skinparam ranksep 60
 
 ' White margin around the whole diagram so the bottom ability row
@@ -176,6 +176,7 @@ class TextDisplay {
 
 class GraphicalDisplay {
   + <i>notify() : void</i>
+  + showMessage(message : string) : void
 }
 
 class Xwindow <<provided>> {
@@ -202,6 +203,8 @@ GraphicalDisplay -[hidden]right- TextDisplay
 ' under CommandInterpreter so its line crosses nothing. Displays sit right of Game.
 Subject -[hidden]-> CommandInterpreter
 CommandInterpreter o---> "1    " Game
+' Non-owning, optional pointer: only set with -graphics, used to show command errors
+CommandInterpreter --> "         0..1" GraphicalDisplay
 TextDisplay o-left-> "1\n" Game
 GraphicalDisplay o-left-> "1\n\n" Game
 GraphicalDisplay *---> "1    " Xwindow
