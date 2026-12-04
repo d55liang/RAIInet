@@ -1,6 +1,7 @@
 module subject;
 import <vector>;
 import observer;
+import <string>;
 
 
 using namespace std;
