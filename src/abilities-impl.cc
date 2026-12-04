@@ -5,6 +5,7 @@ import <vector>;
 import invalidcommand;
 import link;
 import gameoperations;
+import constants;
 
 using namespace std;
 
@@ -15,7 +16,7 @@ void LinkBoost::apply(GameOperations &game, const vector<string> &args) {
         throw InvalidCommand{"LinkBoost expects one link ID"};
     }
     
-    Link &link = game.getLink(args[0][0]);
+    Link &link = getLinkInPlay(game, args[0][0]);
     if (link.getOwner() != game.currentPlayerId()) {
         throw InvalidCommand{"Cannot boost opponent's link"};
     }
@@ -29,7 +30,7 @@ void Polarize::apply(GameOperations &game, const vector<string> &args) {
         throw InvalidCommand{"Polarize expects one link ID"};
     }
     
-    Link &link = game.getLink(args[0][0]);
+    Link &link = getLinkInPlay(game, args[0][0]);
     link.polarize();
 }
 
@@ -54,7 +55,13 @@ void Upgrade::apply(GameOperations &game, const vector<string> &args) {
         throw InvalidCommand{"Upgrade expects one link ID"};
     }
 
-    Link &link = game.getLink(args[0][0]);
+    Link &link = getLinkInPlay(game, args[0][0]);
+    if (link.getOwner() != game.currentPlayerId()) {
+        throw InvalidCommand{"Cannot upgrade opponent's link"};
+    }
+    if (link.getStrength() >= MAX_STRENGTH) {
+        throw InvalidCommand{"Link already at max strength"};
+    }
     link.upgrade();
 }
 
@@ -69,7 +76,6 @@ void Download::apply(GameOperations &game, const vector<string> &args) {
     if (link.getOwner() == game.currentPlayerId()) {
         throw InvalidCommand{"Cannot download your own link"};
     }
-
     // download the given link for the current player
     game.download(link, game.currentPlayerId());
 }
@@ -81,8 +87,11 @@ void Scan::apply(GameOperations &game, const vector<string> &args) {
         throw InvalidCommand{"Scan expects one link ID"};
     }
 
+    Link &link = getLinkInPlay(game, args[0][0]);
+    if (link.getOwner() == game.currentPlayerId()) {
+        throw InvalidCommand{"Cannot scan your own link"};
+    }
     // reveal the given link for the current player
-    Link &link = game.getLink(args[0][0]);
     game.reveal(link, game.currentPlayerId());
 }
 

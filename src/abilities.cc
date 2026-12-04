@@ -28,7 +28,7 @@ export class Firewall : public Ability {
         void apply(GameOperations &game, const std::vector<std::string> &args) override;
 };
 
-// Upgrades the given link to the next strength level
+// Upgrades one of the current player's links to the next strength level, up to MAX_STRENGTH
 export class Upgrade : public Ability {
     public:
         Upgrade(std::string name);
@@ -42,7 +42,7 @@ export class Download : public Ability {
         void apply(GameOperations &game, const std::vector<std::string> &args) override;
 };
 
-// Reveals the type of the given link
+// Reveals the type and strength of the given opponent link
 export class Scan : public Ability {
     public:
         Scan(std::string name);

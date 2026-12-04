@@ -5,6 +5,7 @@ import <string>;
 import <memory>;
 import <vector>;
 import gameoperations;
+import link;
 
 export class Ability {
         std::string name; // full name of the ability (ex. Firewall, LinkBoost, etc.)
@@ -19,6 +20,9 @@ export class Ability {
     protected:
         //helper function to check if parameters contain exactly one link id (for abilities that require a link id)
         bool isGivenOneLinkId(const std::vector<std::string> &args);
+        // helper function returning the link with the given id, throwing if it has already
+        // been downloaded (for abilities that must target a link still in play)
+        Link &getLinkInPlay(GameOperations &game, char id);
     public:
         // Constructor:
         Ability(std::string name);
