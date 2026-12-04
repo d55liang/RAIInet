@@ -2,7 +2,9 @@
 ' RAIInet - DD2 class model (CS246 Fall 2026)
 ' Styled after the course's observer-pattern example (default PlantUML look, right-angle lines).
 ' Conventions (CS246 UML reference card):
-'   - only public methods shown (plus protected where it illustrates a pattern)
+'   - only public methods shown (plus private/protected where it illustrates a pattern:
+'     Ability::apply and each card's private override, called only through the public
+'     use() -- the non-virtual interface (NVI) / Template Method pattern)
 '   - no constructors, big 5, plain accessors or mutators
 '   - abstract classes and ALL virtual methods (including overrides) in italics
 '   - filled diamond = owns (composition), hollow diamond = non-owning pointer/reference (aggregation)
@@ -26,6 +28,15 @@ document {
 }
 </style>
 
+' ================================================================ Interface the abilities see
+abstract class GameOperations {
+  + {abstract} download(link : Link&, by : int) : void
+  + {abstract} reveal(link : Link&, to : int) : void
+  + {abstract} grantExtraMove() : void
+  + {abstract} placeFirewall(r : int, c : int) : void
+  + {abstract} swap(l1 : Link&, l2 : Link&) : void
+}
+
 ' ================================================================ Observer pattern
 abstract class Subject {
   + attach(o : Observer*) : void
@@ -42,17 +53,19 @@ class CommandInterpreter {
   + run(in : istream&) : void
 }
 
+
 class Game {
   + move(link : char, dir : Direction) : void
   + useAbility(id : int, args : vector<string>) : void
-  + cellView(viewer : int, r : int, c : int) : char
+  + cellView(r : int, c : int) : char
   + linkView(viewer : int, link : char) : string
   + playerView(viewer : int, p : int) : string
   + abilityList(viewer : int) : string
-  + download(link : Link&, by : int) : void
-  + reveal(link : Link&, to : int) : void
-  + triggerFirewall(r : int, c : int) : void
-  + grantExtraMove() : void
+  + <i>download(link : Link&, by : int) : void</i>
+  + <i>reveal(link : Link&, to : int) : void</i>
+  + <i>grantExtraMove() : void</i>
+  + <i>placeFirewall(r : int, c : int) : void</i>
+  + <i>swap(l1 : Link&, l2 : Link&) : void</i>
   + isOver() : bool
   + winner() : int
   + refresh() : void
@@ -63,51 +76,46 @@ class LinkFactory {
   + {static} createRandomLinks(owner : int) : vector<unique_ptr<Link>>
 }
 
+class "std::runtime_error" as RuntimeError <<provided>> {
+}
+
 class InvalidCommand <<exception>> {
 }
 
 class AbilityFactory {
   + {static} create(letter : char) : unique_ptr<Ability>
   + {static} createCards(s : string) : vector<unique_ptr<Ability>>
+  + {static} createDefaultCards() : vector<unique_ptr<Ability>>
 }
 
 abstract class Ability {
-  + use(g : Game&, args : vector<string>) : void
-  + {abstract} name() : string
-  # {abstract} apply(g : Game&, args : vector<string>) : void
+  + use(g : GameOperations&, args : vector<string>) : void
+  - {abstract} apply(g : GameOperations&, args : vector<string>) : void
 }
 
 class LinkBoost {
-  + <i>name() : string</i>
-  # <i>apply(g : Game&, args : vector<string>) : void</i>
+  - <i>apply(g : GameOperations&, args : vector<string>) : void</i>
 }
 class Firewall {
-  + <i>name() : string</i>
-  # <i>apply(g : Game&, args : vector<string>) : void</i>
+  - <i>apply(g : GameOperations&, args : vector<string>) : void</i>
 }
 class Download {
-  + <i>name() : string</i>
-  # <i>apply(g : Game&, args : vector<string>) : void</i>
+  - <i>apply(g : GameOperations&, args : vector<string>) : void</i>
 }
 class Scan {
-  + <i>name() : string</i>
-  # <i>apply(g : Game&, args : vector<string>) : void</i>
+  - <i>apply(g : GameOperations&, args : vector<string>) : void</i>
 }
 class Polarize {
-  + <i>name() : string</i>
-  # <i>apply(g : Game&, args : vector<string>) : void</i>
+  - <i>apply(g : GameOperations&, args : vector<string>) : void</i>
 }
 class Upgrade {
-  + <i>name() : string</i>
-  # <i>apply(g : Game&, args : vector<string>) : void</i>
+  - <i>apply(g : GameOperations&, args : vector<string>) : void</i>
 }
 class Extension {
-  + <i>name() : string</i>
-  # <i>apply(g : Game&, args : vector<string>) : void</i>
+  - <i>apply(g : GameOperations&, args : vector<string>) : void</i>
 }
 class Exchange {
-  + <i>name() : string</i>
-  # <i>apply(g : Game&, args : vector<string>) : void</i>
+  - <i>apply(g : GameOperations&, args : vector<string>) : void</i>
 }
 
 ' ================================================================ Model
@@ -136,9 +144,7 @@ class Position <<struct>> {
 }
 
 class Player {
-  + ability(id : int) : Ability&
-  + recordDownload(t : LinkType) : void
-  + abilitiesLeft() : int
+  + downloadLink(l : Link&) : void
   + hasWon() : bool
   + hasLost() : bool
 }
@@ -180,26 +186,32 @@ class Xwindow <<provided>> {
 ' ================================================================ Top row (as in the course example)
 Subject "0..*\n" o-right-> "0..*\n" Observer
 
-' Vertical links use three dashes (--->) so each row gets extra vertical space.
+' More dashes = more rows between the two ends. Subject -> Game and
+' Observer -> displays use the same length so Subject and Observer stay on one row.
 ' Horizontal links use one dash (->) so both ends stay on the same row.
-Subject <|--- Game
-Observer <|--- TextDisplay
-Observer <|--- GraphicalDisplay
+' GameOperations sits beside Game (Game realizes it).
+Subject <|---- Game
+GameOperations <|-right- Game
+Observer <|---- GraphicalDisplay
+Observer <|---- TextDisplay
+GraphicalDisplay -[hidden]right- TextDisplay
 
-' Controller row: CommandInterpreter above Game with InvalidCommand beside it
-' (CommandInterpreter catches it, hence the dependency);
-' Direction hangs below CommandInterpreter. Displays sit to the right of Game.
-CommandInterpreter o-right-> "1    " Game
-TextDisplay o-left-> "1" Game
-GraphicalDisplay o-left-> "1" Game
-GraphicalDisplay *---> "  1" Xwindow
+' Controller row: CommandInterpreter on its own row between Subject and Game
+' (the hidden link pins it there), with InvalidCommand -> std::runtime_error beside it
+' (CommandInterpreter catches it, hence the dependency). Direction gets its own row
+' under CommandInterpreter so its line crosses nothing. Displays sit right of Game.
+Subject -[hidden]-> CommandInterpreter
+CommandInterpreter o---> "1    " Game
+TextDisplay o-left-> "1\n" Game
+GraphicalDisplay o-left-> "1\n\n" Game
+GraphicalDisplay *---> "1    " Xwindow
 CommandInterpreter ..> Direction
-CommandInterpreter .right.> InvalidCommand
+CommandInterpreter .left.> InvalidCommand
+InvalidCommand -left-|> RuntimeError
 
 ' Model below Game: Board/Cell on the left, Player/Link on the right.
-' Cell sits below-left of Link; the Cell -> Link line enters Link's side so its
-' 0..1 clearly belongs to the Link end. LinkType sits beside Link (not below)
-' so its line does not cross Player -> Ability.
+' Cell, Link and LinkType share one row, so the Cell -> Link and Link -> LinkType
+' lines are short and horizontal and their multiplicities sit at the Link/LinkType ends.
 ' Trailing spaces in a multiplicity push it left of a vertical line; leading
 ' spaces pull it closer; \n lifts a label above a horizontal line.
 Game *---> "1    " Board
@@ -208,12 +220,15 @@ Board *----> "64    " Cell
 Board .down.> Position
 Position -[hidden]right- Cell
 Board -[hidden]right- Player
-Cell o-up-> "0..1" Link
-Player *---> "8    " Link
+Cell o-right-> "0..1\n" Link
 Link *-right-> "1\n" LinkType
 
 ' Abilities below Player; the two factories sit in one row above Ability.
+' The Ability -> GameOperations dependency is written in reverse (<.....) so
+' GameOperations is ranked above Ability and the layout is not flipped.
 Player *-----> "5    " Ability
+Player *---> "8    " Link
+GameOperations <..... Ability
 AbilityFactory .down.> Ability
 LinkFactory .up.> Link
 
@@ -233,13 +248,13 @@ Download -[hidden]-- Extension
 Scan -[hidden]-- Exchange
 
 ' Layout-only hidden links (no meaning in the model)
-CommandInterpreter -[hidden]--- Player
 LinkFactory -[hidden]right- AbilityFactory
 
-' Removed on purpose: "Ability ..> Game". Its dashed line ran through the
-' composition diamonds; the relationship is already visible in use(g : Game&, ...).
+' Ability depends only on the GameOperations interface (not on Game), so the
+' ability cards never import Game; Game implements GameOperations.
 ' Direction hangs off CommandInterpreter, which parses "up/down/left/right" into it.
-' InvalidCommand is thrown by Game and the factories and caught by CommandInterpreter.
+' InvalidCommand (a std::runtime_error: it reports bad user input, not program bugs)
+' is thrown by Game, Player, the abilities and the factories and caught by CommandInterpreter.
 ' Only the catch side (CommandInterpreter ..> InvalidCommand) is drawn: every routing
 ' of the throw-side arrows crossed other lines.
 @enduml
