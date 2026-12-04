@@ -18,7 +18,7 @@ const int PANEL_GAP = 20;     // Space between the two summary panels
 
 // The ctor for this class, I'll make a window 800 by 360 for now ( I might change later after testing)
 GraphicalDisplay::GraphicalDisplay(Game &game) : game{game}, window{570, 505} {
-    window.drawString(BOARD_X, 25, "RAIInet"); // draw the title
+    window.drawString(BOARD_X + 140, 25, "RAIInet"); // draw the title
     window.fillRectangle(BOARD_X, 32, BOARD_SIZE * CELL_SIZE, 2, Xwindow::Blue); // give it a blue border
     drawLegend();
     for (int i = 0; i < BOARD_SIZE; ++i) {
