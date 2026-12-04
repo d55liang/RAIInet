@@ -1,0 +1,88 @@
+Player 1:
+Downloaded: 0D, 0V
+Abilities: 5
+a: D1 b: V3 c: D4 d: D3
+e: D2 f: V1 g: V2 h: V4
+========
+abcSSfgh
+...de...
+........
+........
+........
+........
+...DE...
+ABCSSFGH
+========
+Player 2:
+Downloaded: 0D, 0V
+Abilities: 5
+A: ? B: ? C: ? D: ?
+E: ? F: ? G: ? H: ?
+Player 1:
+Downloaded: 1D, 0V
+Abilities: 4
+a: D1 b: V3 c: D4 d: D3
+e: D2 f: V1 g: V2 h: V4
+========
+abcSSfgh
+...de...
+........
+........
+........
+........
+...DE...
+.BCSSFGH
+========
+Player 2:
+Downloaded: 0D, 0V
+Abilities: 5
+A: ? B: ? C: ? D: ?
+E: ? F: ? G: ? H: ?
+Player 1:
+Downloaded: 1D, 0V
+Abilities: 4
+a: ? b: ? c: ? d: ?
+e: ? f: ? g: ? h: ?
+========
+abcSSfgh
+....e...
+...d....
+........
+........
+........
+...DE...
+.BCSSFGH
+========
+Player 2:
+Downloaded: 0D, 0V
+Abilities: 5
+A: D2 B: D4 C: V3 D: V1
+E: V2 F: V4 G: D1 H: D3
+Player 1:
+Downloaded: 1D, 0V
+Abilities: 4
+a: D1 b: V3 c: D4 d: D3
+e: D2 f: V1 g: V2 h: V4
+========
+abcSSfgh
+....e...
+...d....
+........
+........
+...D....
+....E...
+.BCSSFGH
+========
+Player 2:
+Downloaded: 0D, 0V
+Abilities: 5
+A: ? B: ? C: ? D: ?
+E: ? F: ? G: ? H: ?
+Link has already been downloaded
+Link has already been downloaded
+Link has already been downloaded
+1: Download (used)
+2: Polarize (available)
+3: Upgrade (available)
+4: Link Boost (available)
+5: Scan (available)

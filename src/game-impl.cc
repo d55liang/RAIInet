@@ -13,27 +13,26 @@ import position;
 import link;
 import subject;
 import invalidcommand;
+import constants;
 
 
 using namespace std;
 
 
-const int PLAYER_1 = 1;
-const int PLAYER_2 = 2;
-
-
 // ---------- Constructor ----------
 Game::Game(vector<unique_ptr<Player>> ps) : players{std::move(ps)} {
-    if (players.size() != 2) throw invalid_argument{"Game needs 2 players"};
-    for (int i = PLAYER_1; i <= PLAYER_2; i++) placeLinks(i);
+    if (players.size() != NUM_PLAYERS) throw invalid_argument{"Game needs 2 players"};
+    for (int i = PLAYER_1; i <= NUM_PLAYERS; i++) placeLinks(i);
 }
 
 
 // ---------- Commands ----------
 void Game::move(char link, Direction dir) {
     // Check if link is valid for the current player
-    const char start = currentPlayer == PLAYER_1 ? 'a' : 'A';
-    if (link < start || link > start + 7) {
+    if (!isOwnLink(currentPlayer, link)) {
+        if (!isOwnLink(opponentOf(currentPlayer), link)) {
+            throw InvalidCommand{"Link does not exist"};
+        }
         throw InvalidCommand{"Not your link"};
     }
     Link &l = getLink(link);
@@ -94,7 +93,7 @@ void Game::useAbility(int id, const vector<string> &args) {
 
 
 // ---------- Views ----------
-char Game::cellView(int viewer, int r, int c) const {
+char Game::cellView(int r, int c) const {
     if (Link *link = board.linkAt(r, c)) return link->getId();
     if (board.isServerPortOf(r, c, PLAYER_1) ||
         board.isServerPortOf(r, c, PLAYER_2)) return 'S';
@@ -120,7 +119,7 @@ string Game::playerView(int viewer, int p) const {
     res += "Abilities: " + to_string(player.getAbilitiesLeft());
 
     const char start = p == PLAYER_1 ? 'a' : 'A';
-    for (int i = 0; i < 8; i++) {
+    for (int i = 0; i < LINKS_PER_PLAYER; i++) {
         const char linkId = start + i;
         if (i % 4 == 0) res += "\n";
         else res += " ";
@@ -134,7 +133,7 @@ string Game::playerView(int viewer, int p) const {
 string Game::abilityList(int viewer) const {
     const Player &player = getPlayer(viewer);
     string res = "";
-    for (int id = 1; id <= 5; id++) {
+    for (int id = 1; id <= ABILITIES_PER_PLAYER; id++) {
         Ability &ability = player.getAbility(id - 1);
         if (id >= 2) res += '\n';
         res += to_string(id) + ": ";
@@ -189,7 +188,7 @@ bool Game::isOver() const { return winner() != -1; }
 
 
 int Game::winner() const {
-    for (int p = PLAYER_1; p <= PLAYER_2; p++) {
+    for (int p = PLAYER_1; p <= NUM_PLAYERS; p++) {
         const int opponent = opponentOf(p);
         if (getPlayer(p).hasWon() ||
             getPlayer(opponent).hasLost()) return p;
@@ -219,11 +218,13 @@ Link &Game::getLink(char id) const {
 Player &Game::getPlayer(int p) const { return *players[p - 1]; }
 
 
+// Places one link per column on the home row, so this assumes
+//   LINKS_PER_PLAYER == BOARD_SIZE
 void Game::placeLinks(int p) {
-    const int homeRow = p == PLAYER_1 ? 0 : 7;
+    const int homeRow = p == PLAYER_1 ? 0 : BOARD_SIZE - 1;
     const int forward = p == PLAYER_1 ? 1 : -1;
     const char start = p == PLAYER_1 ? 'a' : 'A';
-    for (int c = 0; c < 8; c++) {
+    for (int c = 0; c < BOARD_SIZE; c++) {
         int r = homeRow;
         if (board.isServerPortOf(r, c, p)) r += forward;
         board.place(&getLink(start + c), r, c);
@@ -234,7 +235,7 @@ void Game::placeLinks(int p) {
 void Game::triggerFirewall(Link &link, int r, int c) {
     const int owner = link.getOwner();
     if (!board.isFirewallOf(r, c, opponentOf(owner))) return;
-    for (int p = PLAYER_1; p <= PLAYER_2; p++) reveal(link, p);
+    for (int p = PLAYER_1; p <= NUM_PLAYERS; p++) reveal(link, p);
     if (link.getType() == Link::LinkType::Virus) download(link, owner);
 }
 
@@ -243,7 +244,7 @@ int Game::opponentOf(int p) const { return p == PLAYER_1 ? PLAYER_2 : PLAYER_1; 
 
 
 void Game::battle(Link &attacker, Link &defender, Position from, Position to) {
-    for (int p = PLAYER_1; p <= PLAYER_2; p++) {
+    for (int p = PLAYER_1; p <= NUM_PLAYERS; p++) {
         reveal(attacker, p);
         reveal(defender, p);
     }
@@ -263,4 +264,10 @@ void Game::endTurn() {
         abilityUsed = false;
     }
     refresh();
+}
+
+
+bool Game::isOwnLink(int p, char c) const {
+    const char start = p == PLAYER_1 ? 'a' : 'A';
+    return c >= start && c <= start + LINKS_PER_PLAYER - 1;
 }

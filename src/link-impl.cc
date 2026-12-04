@@ -1,12 +1,10 @@
 module link;
 
 import <vector>;
-import position;
 
 // Constructor:
-Link::Link(char id, int strength, int owner, Position position, LinkType type) 
-    : id(id), strength(strength), owner(owner), position(position), type(type) {
-        // playersRevealedTo = vector<int>(); // initialize empty vector of players that know what this link is
+Link::Link(char id, int strength, int owner, LinkType type) 
+    : id(id), strength(strength), owner(owner), type(type) {
         playersRevealedTo.emplace_back(owner); // the owner of the link always knows what it is
     }
 
@@ -25,7 +23,8 @@ void Link::upgrade() {
 }
 
 void Link::revealTo(int p) {
-    if (!isRevealedTo(p)) { // if the link is not already revealed to player p, add p to the list of players that know what this link is
+    // if the link is not already revealed to player p, add p to the list of players that know what this link is
+    if (!isRevealedTo(p)) { 
         playersRevealedTo.emplace_back(p);
     }
 }
@@ -46,9 +45,6 @@ char Link::getId() const {
     return id;
 }
 
-Position Link::getPosition() const {
-    return position;
-}
 void Link::setDownloaded() {
     downloaded = true;
 }
@@ -71,7 +67,3 @@ Link::LinkType Link::getType() const {
     return type;
 }
 
-// setter to set the Position of the private field position;
-void Link::setPosition(Position p) {
-    position = p;
-}

@@ -4,21 +4,22 @@ import <sstream>;
 import <string>;
 import game;
 import xwindow;
+import constants;
 
 using namespace std;
 
-const int cellSize = 40;     // Width and height of each cell in pixels
-const int boardX = 230;      // Left edge of the board
-const int boardStartX = 10;  // Starting edge of board X
-const int boardY = 45;       // Top edge of the board, below the title
-const int panelWidth = 210;  // Width of each player's summary panel
-const int panelHeight = 140; // Height of each player's summary panel
-const int panelGap = 20;     // Space between the two summary panels
+const int CELL_SIZE = 40;     // Width and height of each cell in pixels
+const int BOARD_X = 230;      // Left edge of the board
+const int BOARD_START_X = 10;  // Starting edge of board X
+const int BOARD_Y = 45;       // Top edge of the board, below the title
+const int PANEL_WIDTH = 210;  // Width of each player's summary panel
+const int PANEL_HEIGHT = 140; // Height of each player's summary panel
+const int PANEL_GAP = 20;     // Space between the two summary panels
 
 // The ctor for this class, I'll make a window 800 by 360 for now ( I might change later after testing)
 GraphicalDisplay::GraphicalDisplay(Game &game) : game{game}, window{570, 385} {
-    window.drawString(boardX, 25, "RAIInet"); // draw the title
-    window.fillRectangle(boardX, 32, 8 * cellSize, 2, Xwindow::Blue); // give it a blue border
+    window.drawString(BOARD_X, 25, "RAIInet"); // draw the title
+    window.fillRectangle(BOARD_X, 32, BOARD_SIZE * CELL_SIZE, 2, Xwindow::Blue); // give it a blue border
 }
 
 int GraphicalDisplay::getCellColor(int viewer, char symbol) const {
@@ -45,16 +46,16 @@ int GraphicalDisplay::getCellColor(int viewer, char symbol) const {
 }
 
 void GraphicalDisplay::reDrawCell(int row, int col, char symbol, int color) {
-    int x = boardX + col * cellSize;
-    int y = boardY + row * cellSize;
+    int x = BOARD_X + col * CELL_SIZE;
+    int y = BOARD_Y + row * CELL_SIZE;
 
     // convert symbol into a string
     ostringstream label;
     label << symbol; 
 
     // Paint the border and clear the old colors and symbols of the square.
-    window.fillRectangle(x, y, cellSize, cellSize, Xwindow::Black);
-    window.fillRectangle(x + 1, y + 1, cellSize - 2, cellSize - 2, Xwindow::White);
+    window.fillRectangle(x, y, CELL_SIZE, CELL_SIZE, Xwindow::Black);
+    window.fillRectangle(x + 1, y + 1, CELL_SIZE - 2, CELL_SIZE - 2, Xwindow::White);
 
     if (symbol == '.') {
         return;
@@ -73,15 +74,15 @@ void GraphicalDisplay::reDrawCell(int row, int col, char symbol, int color) {
 }
 
 void GraphicalDisplay::reDrawSummary(int player, const string &summary) {
-    const int x = boardStartX;
-    int panelY = boardY; // If p1, then the summary starting point is right below the title
+    const int x = BOARD_START_X;
+    int panelY = BOARD_Y; // If p1, then the summary starting point is right below the title
 
     if (player % 2 == 0) {
-        panelY += panelHeight + panelGap; // If p2, then just shift the Y coords to start at P2 summary
+        panelY += PANEL_HEIGHT + PANEL_GAP; // If p2, then just shift the Y coords to start at P2 summary
     }
 
     // Clear this player's panel before drawing the updated text at the correct player's summary box.
-    window.fillRectangle(x, panelY, panelWidth, panelHeight, Xwindow::White);
+    window.fillRectangle(x, panelY, PANEL_WIDTH, PANEL_HEIGHT, Xwindow::White);
 
     // get the new summary that was given to us and parse it
     istringstream lines{summary};
@@ -98,10 +99,10 @@ void GraphicalDisplay::reDrawSummary(int player, const string &summary) {
 void GraphicalDisplay::notify() {
     const int viewer = game.currentPlayerId(); // get the current player
     // go cell by cell, to see if anything has changed or not
-    for (int row = 0; row < 8; ++row) {
-        for (int col = 0; col < 8; ++col) {
+    for (int row = 0; row < BOARD_SIZE; ++row) {
+        for (int col = 0; col < BOARD_SIZE; ++col) {
             // get the current game cell's symbol and color
-            char symbol = game.cellView(viewer, row, col);
+            char symbol = game.cellView(row, col);
             int color = getCellColor(viewer, symbol);
             CellDrawing &previous = previousCells[row][col]; // get the previous cell cache!
 
@@ -114,7 +115,7 @@ void GraphicalDisplay::notify() {
         }
     }
     // go through all players (good design for 4 players design btw)
-    for (int player = 1; player <= 2; ++player) {
+    for (int player = 1; player <= NUM_PLAYERS; ++player) {
         // get the player's new summary
         string summary = game.playerView(viewer, player);
         string &previous = previousSummaries[player - 1]; // get the old summary as well

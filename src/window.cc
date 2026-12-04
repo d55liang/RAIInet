@@ -11,11 +11,13 @@ export class Xwindow {
   GC gc;
   unsigned long colours[10];
 
+  // Xwindow is not copyable; declared private and not implemented
+  Xwindow(const Xwindow&);
+  Xwindow &operator=(const Xwindow&);
+
  public:
   Xwindow(int width=500, int height=500);  // Constructor; displays the window.
   ~Xwindow();                              // Destructor; destroys the window.
-  Xwindow(const Xwindow&) = delete;
-  Xwindow &operator=(const Xwindow&) = delete;
 
   // Available colours.
   enum {White=0, Black, Red, Green, Blue, Cyan, Yellow, Magenta, Orange, Brown};

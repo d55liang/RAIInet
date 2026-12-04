@@ -9,6 +9,7 @@ import <sstream>;
 import game;
 import direction;
 import invalidcommand;
+import constants;
 
 using namespace std;
 
@@ -49,15 +50,14 @@ void CommandInterpreter::run(istream &in) {
                 } else if (direction == "right") {
                     game.move(link[0], Direction::Right);
                 } else {
-                    cerr << "Invalid direction: " << direction << '\n';
+                    throw InvalidCommand{"Invalid direction: " + direction};
                 }
             } else if (command == "ability") {
                 int id;
 
                 // once again, look out for invalid input or out of bounds!
-                if (!(input >> id) || id < 1 || id > 5) {
-                    cerr << "Usage: ability <1-5> [arguments]\n";
-                    continue;
+                if (!(input >> id) || id < 1 || id > ABILITIES_PER_PLAYER) {
+                    throw InvalidCommand{"Usage: ability <1-5> [arguments]"};
                 }
                 vector<string> args;
                 string arg;
@@ -86,8 +86,7 @@ void CommandInterpreter::run(istream &in) {
 
                 // catch bad file
                 if (!file) {
-                    cerr << "Could not open sequence file: " << filename << '\n';
-                    continue;
+                    throw InvalidCommand{"Could not open sequence file: " + filename + '\n'};
                 }
                 readingSequence = true;
                 run(file); // IMPORTAT step to recurse the whole file again
@@ -99,7 +98,7 @@ void CommandInterpreter::run(istream &in) {
             }
             // handle all bad exceptions
         } catch (const InvalidCommand &error) {
-            cerr << error.what() << endl;
+            cout << error.what() << endl;
         } // catch errors
     } // end of while loop
 } // end of commandinterpreter

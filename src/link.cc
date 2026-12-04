@@ -1,9 +1,8 @@
+// Link: represents a piece on the board that is either of type Data or Virus
+// Keeps track of its id, strength, owner, and who knows what it is 
 export module link;
 
 import <vector>;
-import position;
-
-using namespace std;
 
 export class Link {
     public:
@@ -16,18 +15,17 @@ export class Link {
         char id; // ex. 'a', 'b, 'c', etc.
         int strength;
         int owner; // player id of the player who owns this link
-        Position position;
         LinkType type;
         // holds player id of all players that know what this link is
-        vector<int> playersRevealedTo; 
+        std::vector<int> playersRevealedTo; 
         // how far this link can move in one turn
         int movementDistance = 1;
         // whether this link has been downloaded by a player or not
-        int downloaded = false;
+        bool downloaded = false;
     
     public:
         // Constructor:
-        Link(char id, int strength, int owner, Position position, LinkType type);
+        Link(char id, int strength, int owner, LinkType type);
 
         // Public Methods:
         // switches the link's type from Data to Virus or vice versa
@@ -44,13 +42,11 @@ export class Link {
         int getOwner() const;
         int getMovementDistance() const;
         char getId() const;
-        Position getPosition() const;
         bool isDownloaded() const;
         bool isRevealedTo(int p) const;
         LinkType getType() const;
 
         // Setters:
-        void setPosition(Position p);
         void setDownloaded();
 };
 

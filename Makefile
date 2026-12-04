@@ -2,15 +2,15 @@
 # make:                  compiles dependencies listed in MODULES and source listed in SRC
 # make run:              compiles and runs executable listed in TARGET
 # make run ARGS="x y z": compiles and runs executable passing in x y z as parameters
-# make clean:            deletes all compiled dependencies and executables
+# make clean:            removes all compiled dependencies and executables
 
 # Target executable
 TARGET = raiinet
 
 # Add the remaining game source files before main.cc
-SRC = graphicsdemo/window.cc graphicsdemo/window-impl.cc \
+SRC = src/window.cc src/window-impl.cc src/constants.cc \
       src/observer.cc src/subject.cc src/subject-impl.cc \
-      src/position.cc src/direction.cc src/invalidcommand.cc \
+      src/position.cc src/direction.cc src/invalidcommand.cc src/invalidcommand-impl.cc \
       src/link.cc src/link-impl.cc src/gameoperations.cc \
       src/cell.cc src/cell-impl.cc \
       src/board.cc src/board-impl.cc \
@@ -25,7 +25,7 @@ SRC = graphicsdemo/window.cc graphicsdemo/window-impl.cc \
       src/graphicaldisplay.cc src/graphicaldisplay-impl.cc src/main.cc 
 
 # Dependencies / Modules
-MODULES = iostream cstdlib ctime string fstream memory sstream stdexcept vector utility
+MODULES = iostream cstdlib ctime string fstream memory sstream stdexcept vector utility algorithm
 
 ARGS =
 
@@ -45,9 +45,6 @@ $(MODULEDIR): # To create MODULEDIR: compile all modules listed in MODULES
 
 run: $(TARGET)
 	@./$(TARGET) $(ARGS)
-
-demo: $(MODULEDIR)
-	@$(COMP) $(COMPFLAGS) graphicsdemo/window.cc graphicsdemo/window-impl.cc graphicsdemo/graphicsdemo.cc -o graphicsdemo/demo -lX11
 
 clean:
 	@rm -rf $(TARGET) $(MODULEDIR) 

@@ -4,28 +4,26 @@ import <string>;
 import game;
 import observer;
 import xwindow;
-
-using namespace std;
+import constants;
 
 export class GraphicalDisplay : public Observer {
+        struct CellDrawing {
+            char symbol = '\0';
+            int color = -1;
+        };
 
-    struct CellDrawing {
-        char symbol = '\0';
-        int color = -1;
-    };
+        Game &game;
+        Xwindow window;
 
-    Game &game;
-    Xwindow window;
+        CellDrawing previousCells[BOARD_SIZE][BOARD_SIZE]{};
+        std::string previousSummaries[NUM_PLAYERS];
 
-    CellDrawing previousCells[8][8]{};
-    string previousSummaries[2];
-
-    void reDrawCell(int row, int col, char symbol, int color);
-    void reDrawSummary(int player, const string &summary);
-    int getCellColor(int viewer, char symbol) const;
+        void reDrawCell(int row, int col, char symbol, int color);
+        void reDrawSummary(int player, const std::string &summary);
+        int getCellColor(int viewer, char symbol) const;
 
     public:
-    explicit GraphicalDisplay(Game &game);
-    void notify() override; // Override notify for command "board"
+        explicit GraphicalDisplay(Game &game);
+        void notify() override; // Override notify for command "board"
 };
 
