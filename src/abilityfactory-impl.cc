@@ -25,7 +25,7 @@ unique_ptr<Ability> AbilityFactory::create(char letter) {
         case 'L':
             return make_unique<LinkBoost>("Link Boost");
         case 'F':
-            return make_unique<FireWall>("Firewall");
+            return make_unique<Firewall>("Firewall");
         case 'D':
             return make_unique<Download>("Download");
         case 'S':

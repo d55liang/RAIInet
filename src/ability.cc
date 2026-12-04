@@ -13,7 +13,7 @@ export class Ability {
         // virtual overriden function to be implemented by derived ability classes
         // args holds: 
         // - link id for LinkBoost, Polarize, Upgrade, Download, Scan, and Exchange abilities; 
-        // - row and column for FireWall ability; 
+        // - row and column for Firewall ability; 
         // - nothing for Extension
         virtual void apply(GameOperations &game, const std::vector<std::string> &args) = 0;
     protected:
