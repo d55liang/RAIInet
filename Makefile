@@ -21,8 +21,9 @@ SRC = src/window.cc src/window-impl.cc src/constants.cc \
       src/abilityfactory.cc src/abilityfactory-impl.cc \
       src/linkfactory.cc src/linkfactory-impl.cc \
       src/textdisplay.cc src/textdisplay-impl.cc \
+      src/graphicaldisplay.cc src/graphicaldisplay-impl.cc \
       src/CommandInterpreter.cc src/CommandInterpreter-impl.cc \
-      src/graphicaldisplay.cc src/graphicaldisplay-impl.cc src/main.cc 
+      src/main.cc
 
 # Dependencies / Modules
 MODULES = iostream cstdlib ctime string fstream memory sstream stdexcept vector utility algorithm

@@ -9,11 +9,13 @@ import <sstream>;
 import game;
 import direction;
 import invalidcommand;
+import graphicaldisplay;
 import constants;
 
 using namespace std;
 
-CommandInterpreter::CommandInterpreter(Game &game) : game{game} {}
+// ctor declaration
+CommandInterpreter::CommandInterpreter(Game &game, GraphicalDisplay *display) : game{game}, display{display} {}
 
 void CommandInterpreter::run(istream &in) {
     string line;
@@ -25,6 +27,10 @@ void CommandInterpreter::run(istream &in) {
         // raiinet.pdf says to keep the game from breaking on misspelled commands.
         if (!(input >> command)) {
             continue;
+        }
+
+        if (display) {
+            display->showMessage("");
         }
 
         try {
@@ -99,6 +105,9 @@ void CommandInterpreter::run(istream &in) {
             // handle all bad exceptions
         } catch (const InvalidCommand &error) {
             cout << error.what() << endl;
+            if (display) {
+                display->showMessage(error.what());
+            }
         } // catch errors
     } // end of while loop
 } // end of commandinterpreter

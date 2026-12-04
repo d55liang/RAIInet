@@ -11,15 +11,41 @@ using namespace std;
 const int CELL_SIZE = 40;     // Width and height of each cell in pixels
 const int BOARD_X = 230;      // Left edge of the board
 const int BOARD_START_X = 10;  // Starting edge of board X
-const int BOARD_Y = 45;       // Top edge of the board, below the title
+const int BOARD_Y = 80;       // Top edge of the board, below the title
 const int PANEL_WIDTH = 210;  // Width of each player's summary panel
 const int PANEL_HEIGHT = 140; // Height of each player's summary panel
 const int PANEL_GAP = 20;     // Space between the two summary panels
 
 // The ctor for this class, I'll make a window 800 by 360 for now ( I might change later after testing)
-GraphicalDisplay::GraphicalDisplay(Game &game) : game{game}, window{570, 385} {
-    window.drawString(BOARD_X, 25, "RAIInet"); // draw the title
+GraphicalDisplay::GraphicalDisplay(Game &game) : game{game}, window{570, 505} {
+    window.drawString(BOARD_X + 140, 25, "RAIInet"); // draw the title
     window.fillRectangle(BOARD_X, 32, BOARD_SIZE * CELL_SIZE, 2, Xwindow::Blue); // give it a blue border
+    drawLegend();
+    for (int i = 0; i < BOARD_SIZE; ++i) {
+        string num = to_string(i);
+        window.drawString(BOARD_X + i * CELL_SIZE + 17, BOARD_Y - 5, num);
+        window.drawString(BOARD_X - 9, BOARD_Y + i * CELL_SIZE + 24, num);
+    }
+}
+
+void GraphicalDisplay::drawLegend() {
+    const int x = 100;
+    const int y = BOARD_Y + BOARD_SIZE * CELL_SIZE + 15;
+
+    window.fillRectangle(x, y, 10, 10, Xwindow::Green);
+    window.drawString(x + 16, y + 10, "Data");
+
+    window.fillRectangle(x + 75, y, 10, 10, Xwindow::Red);
+    window.drawString(x + 91, y + 10, "Virus");
+
+    window.fillRectangle(x + 155, y, 10, 10, Xwindow::Black);
+    window.drawString(x + 171, y + 10, "Unknown link");
+
+    window.fillRectangle(x + 285, y, 10, 10, Xwindow::Blue);
+    window.drawString(x + 301, y + 10, "Server port");
+
+    window.drawString(x, y + 33, "m: Player 1 firewall");
+    window.drawString(x + 240, y + 33, "w: Player 2 firewall");
 }
 
 int GraphicalDisplay::getCellColor(int viewer, char symbol) const {
@@ -45,6 +71,16 @@ int GraphicalDisplay::getCellColor(int viewer, char symbol) const {
     return Xwindow::White;
 }
 
+void GraphicalDisplay::showMessage(const std::string &message) {
+    window.fillRectangle(10, 464, 550, 32, Xwindow::White);
+    const int messageWidth = message.size() * 6;
+    int x = (570 - messageWidth) / 2;
+    if (x < 10) {
+        x = 10;
+    }
+    window.drawString(x, 485, message);
+}
+
 void GraphicalDisplay::reDrawCell(int row, int col, char symbol, int color) {
     int x = BOARD_X + col * CELL_SIZE;
     int y = BOARD_Y + row * CELL_SIZE;
@@ -58,6 +94,12 @@ void GraphicalDisplay::reDrawCell(int row, int col, char symbol, int color) {
     window.fillRectangle(x + 1, y + 1, CELL_SIZE - 2, CELL_SIZE - 2, Xwindow::White);
 
     if (symbol == '.') {
+        return;
+    }
+
+    if (symbol == 'S') {
+        window.fillRectangle(x + 1, y + 1, CELL_SIZE - 2, CELL_SIZE - 2, color);
+        window.drawString(x + 17, y + 25, "S");
         return;
     }
 
@@ -98,6 +140,9 @@ void GraphicalDisplay::reDrawSummary(int player, const string &summary) {
 
 void GraphicalDisplay::notify() {
     const int viewer = game.currentPlayerId(); // get the current player
+    window.fillRectangle(BOARD_X, 38, BOARD_SIZE * CELL_SIZE, 22, Xwindow::White);
+    window.drawString(BOARD_X, 54, "Current player: " + to_string(viewer));
+
     // go cell by cell, to see if anything has changed or not
     for (int row = 0; row < BOARD_SIZE; ++row) {
         for (int col = 0; col < BOARD_SIZE; ++col) {

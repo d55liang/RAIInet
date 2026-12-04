@@ -99,12 +99,19 @@ int main(int argc, char* argv[]) {
 
     game.refresh();
 
-    CommandInterpreter commands{game};
+    CommandInterpreter commands{game, x11Display.get()};
     commands.run(cin);
 
     if (game.isOver()) {
-        cout << "Player " << game.winner() << " wins!" << endl;
+    string message = "Player " + to_string(game.winner()) + " wins!";
+    cout << message << endl;
+
+    if (x11Display) {
+        x11Display->showMessage(message + " Press Enter in the terminal to close.");
+        string line;
+        getline(cin, line);
     }
+}
 
     if (x11Display) {
         game.detach(x11Display.get());
