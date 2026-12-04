@@ -61,11 +61,11 @@ class Game {
   + linkView(viewer : int, link : char) : string
   + playerView(viewer : int, p : int) : string
   + abilityList(viewer : int) : string
-  + <i>download(link : Link&, by : int) : void</i>
-  + <i>reveal(link : Link&, to : int) : void</i>
-  + <i>grantExtraMove() : void</i>
-  + <i>placeFirewall(r : int, c : int) : void</i>
-  + <i>swap(l1 : Link&, l2 : Link&) : void</i>
+  <i>+download(link : Link&, by : int) : void</i>
+  <i>+reveal(link : Link&, to : int) : void</i>
+  <i>+grantExtraMove() : void</i>
+  <i>+placeFirewall(r : int, c : int) : void</i>
+  <i>+swap(l1 : Link&, l2 : Link&) : void</i>
   + isOver() : bool
   + winner() : int
   + refresh() : void
@@ -94,28 +94,28 @@ abstract class Ability {
 }
 
 class LinkBoost {
-  - <i>apply(g : GameOperations&, args : vector<string>) : void</i>
+  <i>-apply(g : GameOperations&, args : vector<string>) : void</i>
 }
 class Firewall {
-  - <i>apply(g : GameOperations&, args : vector<string>) : void</i>
+  <i>-apply(g : GameOperations&, args : vector<string>) : void</i>
 }
 class Download {
-  - <i>apply(g : GameOperations&, args : vector<string>) : void</i>
+  <i>-apply(g : GameOperations&, args : vector<string>) : void</i>
 }
 class Scan {
-  - <i>apply(g : GameOperations&, args : vector<string>) : void</i>
+  <i>-apply(g : GameOperations&, args : vector<string>) : void</i>
 }
 class Polarize {
-  - <i>apply(g : GameOperations&, args : vector<string>) : void</i>
+  <i>-apply(g : GameOperations&, args : vector<string>) : void</i>
 }
 class Upgrade {
-  - <i>apply(g : GameOperations&, args : vector<string>) : void</i>
+  <i>-apply(g : GameOperations&, args : vector<string>) : void</i>
 }
 class Extension {
-  - <i>apply(g : GameOperations&, args : vector<string>) : void</i>
+  <i>-apply(g : GameOperations&, args : vector<string>) : void</i>
 }
 class Exchange {
-  - <i>apply(g : GameOperations&, args : vector<string>) : void</i>
+  <i>-apply(g : GameOperations&, args : vector<string>) : void</i>
 }
 
 ' ================================================================ Model
@@ -171,11 +171,11 @@ enum Direction {
 
 ' ================================================================ View
 class TextDisplay {
-  + <i>notify() : void</i>
+  <i>+notify() : void</i>
 }
 
 class GraphicalDisplay {
-  + <i>notify() : void</i>
+  <i>+notify() : void</i>
   + showMessage(message : string) : void
 }
 
@@ -209,6 +209,8 @@ TextDisplay o-left-> "1\n" Game
 GraphicalDisplay o-left-> "1\n\n" Game
 GraphicalDisplay *---> "1    " Xwindow
 CommandInterpreter ..> Direction
+' Game::move takes a Direction. Written in reverse (<..) so Direction stays ranked above Game.
+Direction <.. Game
 CommandInterpreter .left.> InvalidCommand
 InvalidCommand -left-|> RuntimeError
 
@@ -232,6 +234,8 @@ Link *-right-> "1\n" LinkType
 Player *-----> "5    " Ability
 Player *---> "8    " Link
 GameOperations <..... Ability
+' Cards get a Link& from GameOperations::getLink and call boost/polarize/upgrade on it.
+Link <.. Ability
 AbilityFactory .down.> Ability
 LinkFactory .up.> Link
 
@@ -253,9 +257,10 @@ Scan -[hidden]-- Exchange
 ' Layout-only hidden links (no meaning in the model)
 LinkFactory -[hidden]right- AbilityFactory
 
-' Ability depends only on the GameOperations interface (not on Game), so the
-' ability cards never import Game; Game implements GameOperations.
-' Direction hangs off CommandInterpreter, which parses "up/down/left/right" into it.
+' Ability depends on the GameOperations interface (not on Game), so the
+' ability cards never import Game; Game implements GameOperations. Ability also
+' depends on Link, the target it gets back from GameOperations::getLink.
+' CommandInterpreter parses "up/down/left/right" into a Direction and passes it to Game::move.
 ' InvalidCommand (a std::runtime_error: it reports bad user input, not program bugs)
 ' is thrown by Game, Player, the abilities and the factories and caught by CommandInterpreter.
 ' Only the catch side (CommandInterpreter ..> InvalidCommand) is drawn: every routing
