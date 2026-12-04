@@ -2,6 +2,8 @@
 //   when game state changes
 export module observer;
 
+import <string>;
+
 
 export class Observer {
     public:
@@ -9,4 +11,5 @@ export class Observer {
 		virtual void notify() = 0;
 		// Destructor
 		virtual ~Observer() = default;
+		virtual void showMessage(const std::string &) {}
 };

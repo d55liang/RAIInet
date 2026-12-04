@@ -1,0 +1,3 @@
+sequence tests/t30_sequence.commands
+ability 3 D
+quit
