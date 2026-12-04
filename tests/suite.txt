@@ -23,3 +23,7 @@ tests/t22_extension
 tests/t23_exchange
 tests/t24_nonexistent_link
 tests/t25_short_link_file
+tests/t26_upgrade_opponent_link
+tests/t27_ability_on_downloaded_link
+tests/t28_scan_own_link
+tests/t29_upgrade_max_strength
