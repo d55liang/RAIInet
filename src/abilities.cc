@@ -22,9 +22,9 @@ export class Polarize : public Ability {
 
 // Turns the given cell on the board into a Firewall
 // Firewalls reveal links, download viruses to the owner unless the owner is the one who placed the Firewall
-export class FireWall : public Ability {
+export class Firewall : public Ability {
     public:
-        FireWall(std::string name);
+        Firewall(std::string name);
         void apply(GameOperations &game, const std::vector<std::string> &args) override;
 };
 

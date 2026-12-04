@@ -33,9 +33,9 @@ void Polarize::apply(GameOperations &game, const vector<string> &args) {
     link.polarize();
 }
 
-FireWall::FireWall(string name) : Ability(name) {}
+Firewall::Firewall(string name) : Ability(name) {}
 
-void FireWall::apply(GameOperations &game, const vector<string> &args) {
+void Firewall::apply(GameOperations &game, const vector<string> &args) {
     if (args.size() != 2 || args[0].size() != 1 || args[1].size() != 1) {
         throw InvalidCommand{"Firewall expects a row and column"};
     }
