@@ -8,22 +8,22 @@
 TARGET = raiinet
 
 # Add the remaining game source files before main.cc
-SRC = src/window.cc src/window-impl.cc src/constants.cc \
-      src/observer.cc src/subject.cc src/subject-impl.cc \
-      src/position.cc src/direction.cc src/invalidcommand.cc src/invalidcommand-impl.cc \
-      src/link.cc src/link-impl.cc src/gameoperations.cc \
-      src/cell.cc src/cell-impl.cc \
-      src/board.cc src/board-impl.cc \
-      src/ability.cc src/ability-impl.cc \
-      src/player.cc src/player-impl.cc \
-      src/game.cc src/game-impl.cc \
-      src/abilities.cc src/abilities-impl.cc \
-      src/abilityfactory.cc src/abilityfactory-impl.cc \
-      src/linkfactory.cc src/linkfactory-impl.cc \
-      src/textdisplay.cc src/textdisplay-impl.cc \
-      src/graphicaldisplay.cc src/graphicaldisplay-impl.cc \
-      src/CommandInterpreter.cc src/CommandInterpreter-impl.cc \
-      src/main.cc
+SRC = window.cc window-impl.cc constants.cc \
+      observer.cc subject.cc subject-impl.cc \
+      position.cc direction.cc invalidcommand.cc invalidcommand-impl.cc \
+      link.cc link-impl.cc gameoperations.cc \
+      cell.cc cell-impl.cc \
+      board.cc board-impl.cc \
+      ability.cc ability-impl.cc \
+      player.cc player-impl.cc \
+      game.cc game-impl.cc \
+      abilities.cc abilities-impl.cc \
+      abilityfactory.cc abilityfactory-impl.cc \
+      linkfactory.cc linkfactory-impl.cc \
+      textdisplay.cc textdisplay-impl.cc \
+      graphicaldisplay.cc graphicaldisplay-impl.cc \
+      CommandInterpreter.cc CommandInterpreter-impl.cc \
+      main.cc
 
 # Dependencies / Modules
 MODULES = iostream cstdlib ctime string fstream memory sstream stdexcept vector utility algorithm
