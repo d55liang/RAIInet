@@ -54,7 +54,7 @@ int GraphicalDisplay::getCellColor(int viewer, char symbol) const {
     }
 
     if (symbol == 'm' || symbol == 'w') {
-        return Xwindow::Black;
+        return Xwindow::Orange;
     }
 
     if ((symbol >= 'a' && symbol <= 'h') || (symbol >= 'A' && symbol <= 'H')) {
@@ -104,7 +104,7 @@ void GraphicalDisplay::reDrawCell(int row, int col, char symbol, int color) {
     }
 
     if (symbol == 'm' || symbol == 'w') {
-        // Leave an outline around the firewall letter.
+        // Leave an orange outline around the firewall letter. orange = fire baybee
         window.fillRectangle(x + 10, y + 10, 20, 20, color);
         window.fillRectangle(x + 12, y + 12, 16, 16, Xwindow::White);   
         window.drawString(x + 17, y + 25, label.str());
